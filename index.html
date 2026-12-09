@@ -38,7 +38,7 @@ h2{font-size:32px}
 <div class="note">Student concept prototype — CMU MDes Studio. Not the official University Health Services site.</div>
 <header class="nav">
   <a class="brand" href="#home">UHS</a>
-  <nav><a href="#home" data-v="home">Home</a><a href="#insurance" data-v="insurance">Insurance</a></nav>
+  <nav><a href="#home" data-v="home">Home</a><a href="#insurance" data-v="insurance">Insurance</a><a href="#clinics" data-v="clinics">Off-campus care</a></nav>
 </header>
 
 <main id="home">
@@ -82,7 +82,7 @@ a.paths-link b{color:var(--red)}
   <h2>What's changing</h2>
   <div class="paths">
     <div><b>Book in one step</b><span>The appointment page is the first thing you see, not five clicks deep.</span></div>
-    <div><b>Not just when you're sick</b><span>Refill your first-aid kit, pick up essentials, check in on stress.</span></div>
+    <a class="paths-link" href="#urgent-care"><b>Need care now? →</b><span>In-network urgent care and ERs near campus, already filtered.</span></a>
     <a class="paths-link" href="#insurance"><b>Insurance, in plain words →</b><span>Which plan you're on, what it covers and what a visit costs.</span></a>
   </div>
 </div></section>
@@ -145,6 +145,71 @@ a.paths-link b{color:var(--red)}
 </div></section>
 </main>
 
+<main id="clinics" hidden>
+<style>
+.sos{background:var(--red);color:#fff}
+.sos .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.sos b{font-size:18px}.sos p{margin:2px 0 0;opacity:.92}
+.call{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--red);font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.cl-head h1{font-size:clamp(30px,6vw,44px)}
+.cl-head p{color:var(--soft);margin:10px 0 0}
+.search{width:100%;margin-top:18px;font:inherit;font-size:16px;min-height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.search:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chips .net[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{color:var(--soft);font-size:14px;margin:16px 0 8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.count button{font:inherit;font-size:14px;background:none;border:0;color:var(--red);font-weight:600;cursor:pointer;padding:0}
+.list{display:grid;gap:12px}
+.fac{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kind{font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap;background:var(--pale);color:var(--red)}
+.kind.er{background:var(--red);color:#fff}
+.fac b{font-size:17px;display:block}
+.fac small{color:var(--soft);font-size:14px}
+.oon{color:#a1561c;font-weight:600}
+.fac a{color:var(--red);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.cost{font-size:14px;color:var(--soft)}
+.empty{padding:24px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:16px}
+.which{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.which div{border-radius:16px;padding:18px;background:var(--card);border:1px solid var(--line)}
+.which h3{font-size:22px;margin-bottom:6px}
+.which ul{margin:0;padding-left:18px;color:var(--soft)}
+@media(max-width:600px){.fac{grid-template-columns:minmax(0,1fr) auto}.fac .kind{grid-column:1/-1;justify-self:start}.which{grid-template-columns:1fr}}
+</style>
+<section class="band sos" id="sos" hidden><div class="wrap">
+  <div><b>Life-threatening?</b><p>Don't search — call 911 now.</p></div>
+  <a class="call" href="tel:911">Call 911</a>
+</div></section>
+
+<section class="band cl-head"><div class="wrap">
+  <h1>Find off-campus care</h1>
+  <p>When UHS is closed or you need something it doesn't offer. Filter by the kind of care you need.</p>
+  <input class="search" id="q" type="search" placeholder="Search by name or neighborhood" aria-label="Search clinics">
+  <div class="chips" id="chips" role="group" aria-label="Filters">
+    <button type="button" class="net" data-net aria-pressed="true">✓ In-network only</button>
+    <button type="button" data-k="uc" aria-pressed="false">Urgent care</button>
+    <button type="button" data-k="er" aria-pressed="false">ER</button>
+    <button type="button" data-k="pc" aria-pressed="false">Primary care</button>
+    <button type="button" data-k="mh" aria-pressed="false">Mental health</button>
+    <button type="button" data-k="rx" aria-pressed="false">Pharmacy</button>
+    <button type="button" data-k="dn" aria-pressed="false">Dental</button>
+    <button type="button" data-k="vi" aria-pressed="false">Vision</button>
+  </div>
+  <div class="count"><span id="count"></span><button type="button" id="clear">Clear filters</button></div>
+  <div class="list" id="facs"></div>
+  <p class="sample">Sample list for the prototype — names, network status, distances and copays must be checked with Highmark and UHS before launch.</p>
+</div></section>
+
+<section class="band" id="which" style="padding-top:0" hidden><div class="wrap">
+  <h2>Urgent care or ER?</h2>
+  <div class="which">
+    <div><h3>Urgent care</h3><ul><li>Fever, flu, sore throat</li><li>Sprains, minor cuts that need stitches</li><li>UTI, rash, mild allergic reaction</li><li>UHS is closed and it can't wait</li></ul></div>
+    <div><h3>ER or 911</h3><ul><li>Chest pain or trouble breathing</li><li>Severe bleeding or head injury</li><li>Sudden weakness, confusion, slurred speech</li><li>Thoughts of harming yourself</li></ul></div>
+  </div>
+</div></section>
+</main>
+
 <style>
 .foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
 .foot p{margin:0}
@@ -173,12 +238,60 @@ a.paths-link b{color:var(--red)}
   let saved='unsure';try{saved=localStorage.getItem('uhs-plan')||'unsure'}catch(e){}
   choose(plans[saved]?saved:'unsure');
 
-  const views=['home','insurance'];
+  const facs=[
+    {k:'uc',n:'UPMC-GoHealth Urgent Care — Oakland',a:'Oakland',d:0.8,net:1,q:'UPMC GoHealth Urgent Care Oakland Pittsburgh'},
+    {k:'uc',n:'UPMC-GoHealth Urgent Care — Shadyside',a:'Shadyside',d:1.4,net:1,q:'UPMC GoHealth Urgent Care Shadyside Pittsburgh'},
+    {k:'uc',n:'UPMC-GoHealth Urgent Care — Lawrenceville',a:'Lawrenceville',d:2.6,net:1,q:'UPMC GoHealth Urgent Care Lawrenceville Pittsburgh'},
+    {k:'uc',n:'Squirrel Hill Walk-in Clinic',a:'Squirrel Hill',d:1.6,net:0},
+    {k:'er',n:'UPMC Presbyterian — Emergency',a:'Oakland · 200 Lothrop St',d:1.0,net:1,q:'UPMC Presbyterian Emergency Department'},
+    {k:'er',n:'UPMC Shadyside — Emergency',a:'Shadyside',d:1.5,net:1,q:'UPMC Shadyside Emergency Department'},
+    {k:'er',n:'AHN West Penn Hospital — Emergency',a:'Bloomfield',d:1.9,net:1,q:'AHN West Penn Hospital Emergency'},
+    {k:'er',n:'UPMC Mercy — Emergency',a:'Uptown',d:2.4,net:1,q:'UPMC Mercy Emergency Department'},
+    {k:'pc',n:'Oakland Family Medicine',a:'Oakland',d:0.7,net:1},
+    {k:'pc',n:'Shadyside Primary Care',a:'Shadyside',d:1.3,net:1},
+    {k:'pc',n:'Downtown Concierge Medicine',a:'Downtown',d:3.1,net:0},
+    {k:'mh',n:'Oakland Counseling Group',a:'Oakland',d:0.9,net:1},
+    {k:'mh',n:'East End Therapy Collective',a:'East Liberty',d:2.2,net:1},
+    {k:'rx',n:'Forbes Ave Pharmacy',a:'Oakland',d:0.5,net:1},
+    {k:'rx',n:'Walnut Street Pharmacy',a:'Shadyside',d:1.4,net:1},
+    {k:'dn',n:'Craig Street Dental',a:'Oakland',d:0.6,net:1},
+    {k:'dn',n:'Squirrel Hill Smiles',a:'Squirrel Hill',d:1.7,net:0},
+    {k:'vi',n:'Oakland Eye Care',a:'Oakland',d:0.8,net:1}
+  ];
+  const label={uc:'Urgent care',er:'ER',pc:'Primary care',mh:'Mental health',rx:'Pharmacy',dn:'Dental',vi:'Vision'};
+  const cost={uc:'About $25 copay',er:'About $125 copay, waived if admitted'};
+  const list=document.getElementById('facs'),count=document.getElementById('count'),q=document.getElementById('q');
+  const kchips=[...document.querySelectorAll('#chips [data-k]')],net=document.querySelector('#chips [data-net]');
+  const st={k:new Set(),net:true};
+  const render=()=>{
+    kchips.forEach(b=>b.setAttribute('aria-pressed',st.k.has(b.dataset.k)));
+    net.setAttribute('aria-pressed',st.net);
+    const urgent=st.k.has('er')||st.k.has('uc');
+    document.getElementById('sos').hidden=!urgent;
+    document.getElementById('which').hidden=!urgent;
+    const t=q.value.trim().toLowerCase();
+    const rows=facs.filter(f=>(!st.k.size||st.k.has(f.k))&&(!st.net||f.net)&&(!t||(f.n+' '+f.a).toLowerCase().includes(t))).sort((x,y)=>x.d-y.d);
+    const what=st.k.size?[...st.k].map(k=>label[k]).join(' + '):'all types';
+    count.textContent=rows.length+' '+(st.net?'in-network ':'')+'places · '+what+' · closest first';
+    list.innerHTML=rows.length?rows.map(f=>
+      '<div class="fac"><span class="kind '+f.k+'">'+esc(label[f.k])+'</span>'+
+      '<div><b>'+esc(f.n)+'</b><small>'+esc(f.a)+' · '+f.d.toFixed(1)+' mi'+(f.net?'':' · <span class="oon">Out of network</span>')+'</small>'+(cost[f.k]?'<div class="cost">'+esc(cost[f.k])+'</div>':'')+'</div>'+
+      '<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(f.q||f.n+' Pittsburgh')+'">Directions →</a></div>').join('')
+      :'<div class="empty">No places match. Try clearing a filter.</div>';
+  };
+  kchips.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;st.k.has(k)?st.k.delete(k):st.k.add(k);render()}));
+  net.addEventListener('click',()=>{st.net=!st.net;render()});
+  q.addEventListener('input',render);
+  document.getElementById('clear').addEventListener('click',()=>{st.k.clear();st.net=true;q.value='';render()});
+  const preset=h=>{st.k=new Set(h==='urgent-care'?['uc','er']:[]);st.net=true;q.value='';render()};
+
+  const views=['home','insurance','clinics'];
   const route=()=>{
-    const h=location.hash.slice(1),v=views.includes(h)?h:'home';
+    const h=location.hash.slice(1),v=h==='urgent-care'?'clinics':views.includes(h)?h:'home';
+    if(v==='clinics')preset(h);
     views.forEach(id=>document.getElementById(id).hidden=id!==v);
     document.querySelectorAll('.nav nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    document.title=v==='insurance'?'UHS Insurance — Concept':'UHS Concept Prototype';
+    document.title={insurance:'UHS Insurance — Concept',clinics:h==='urgent-care'?'Urgent Care & ER — Concept':'Off-campus Care — Concept'}[v]||'UHS Concept Prototype';
     if(h)window.scrollTo(0,0);
   };
   addEventListener('hashchange',route);route();
