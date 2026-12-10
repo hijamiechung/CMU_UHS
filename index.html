@@ -3,299 +3,1756 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UHS Concept Prototype</title>
+<title>University Health Services · Carnegie Mellon University</title>
+<meta name="description" content="Find the right care, fast. University Health Services helps you find and understand care. It does not diagnose.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, caring, low-pressure — a front door, not a form
-   IDEA: a first-aid kit lid that opens onto one clear path; insurance as a member card
-   PICTURE: open kit (home), an insurance card (insurance)
-   COLOUR and TYPE: clinic red + warm white + deep ink; Fraunces + Inter
-   LAYOUT: mobile-first (people arrive from an NFC tap), one column, centered; views routed on #hash */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#17110f);--ink:light-dark(#1d1715,#f5ede6);--soft:light-dark(#6b5f58,#b9aca3);--red:#d6382f;--card:light-dark(#ffffff,#241b18);--line:light-dark(#eadfd5,#3a2d28);--pale:light-dark(#fbe9e6,#3a1f1b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:32px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:760px;margin:0 auto}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --navy:#1b2a49;--navy-deep:#0e2350;--blue:#1f6feb;--red:#c41230;--green:#2e9a63;--green-l:#4ebc81;
+  --border:#dce4ef;--text2:#4a5a78;--yellow:#ffc629;--pad:120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--navy);background:#fff;line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.page[hidden],[hidden]{display:none!important}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.u{text-decoration:underline;text-underline-offset:2px}
+.tl{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (min-width:761px){
+  .tabbody .split span[style*="width:28px"]{width:30px!important;height:18px!important;font-size:11px!important}
+  [data-panel="stressed"] .helplist b{font-size:16px}
+  [data-panel="stressed"] .helplist .t2,[data-panel="stressed"] .helplist .tx>a{font-size:13px;font-weight:400}
+}
+.blue{color:var(--blue)}.redtxt{color:var(--red)}.t2{color:var(--text2)}
+
+/* top bars */
+.cmu-bar{padding:10px var(--pad);font-weight:600;font-size:13px}
+.emerg-bar{background:var(--red);color:#fff;padding:10px var(--pad);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+.emerg-bar b{font-weight:600}.emerg-bar span{font-weight:500}
+.nav{display:flex;align-items:center;gap:28px;padding:18px var(--pad);background:#fff}
+@media (min-width:761px){.nav{min-height:85px}}
+.lockup{display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px;letter-spacing:-.2px;white-space:nowrap}
+.lockup .lg{width:33.3px;height:40px;position:relative;overflow:visible}
+.lockup .lg img{position:absolute;left:-1.9px;top:0;width:34.5px;height:40px}
+.nav-links{flex:1;display:flex;gap:28px;justify-content:center;font-size:14px;font-weight:500}
+.nav-links a.on{font-weight:600}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.menu-btn{display:none}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:64px var(--pad) 72px;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:56px;line-height:60px;font-weight:600;letter-spacing:-1.12px}
+.hero p.sub{font-size:20px;font-weight:500}
+.cards{display:flex;gap:12px}
+.card{flex:1;min-width:0;background:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;color:var(--navy);text-align:left;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(14,35,80,.25)}
+.card .top{display:flex;flex-direction:column;gap:4px}
+.card .ic{width:40px;height:40px;position:relative}
+.card .ic img{position:absolute;inset:0;margin:auto}
+.card .kick{font-size:12px;font-weight:600;color:var(--text2)}
+.card h3{font-size:16px;font-weight:600}
+.card p{font-size:15px;color:var(--text2)}
+.card.em .kick,.card.em h3{color:var(--red)}
+.card .ic-tile{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:#fff}
+.search{background:#fff;border-radius:999px;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;color:var(--text2)}
+.search img{width:20px;height:20px}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:16px;color:var(--navy);background:none;min-width:0}
+.search button{background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:12px 24px;border-radius:999px}
+
+/* sticky tabs */
+.tabsbar{position:sticky;top:0;z-index:20;background:#fff;border:1px solid var(--border);padding:14px var(--pad);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabsbar .lbl{font-size:13px;font-weight:600}
+.chip{min-height:40px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--border);background:#fff;font-size:14px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.chip:hover:not(.on){border-color:var(--navy)}
+.tabsbar .back{margin-left:auto;font-size:13px;font-weight:500}
+
+/* panels */
+.pp{padding:40px var(--pad);display:flex;flex-direction:column;gap:22px}
+.pp h2.h32{font-size:32px;font-weight:600}
+.pp .lead{font-size:16px}
+.headblk{display:flex;flex-direction:column;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;border:1.5px solid var(--navy);transition:opacity .15s,background .15s}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.line{background:#fff;color:var(--navy)}
+.btn.white{background:#fff;color:var(--navy);border-color:#fff;font-size:17px}
+.btn.rwhite{background:#fff;color:var(--red);border-color:#fff;font-size:17px;padding:14px 24px}
+.btn:hover{opacity:.85}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:2px;color:var(--blue)}
+.link.dim{color:var(--text2);font-size:14px}
+.stepbox{background:var(--blue);border-radius:16px;padding:12px;display:flex;flex-direction:column}
+.steps{display:flex;gap:6px;align-items:flex-end}
+.step{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:14px 18px 14px 16px;background:rgba(255,255,255,.16);color:#fff;border-radius:16px 16px 0 0;font-weight:600;font-size:16px}
+.step .n{width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:13px;flex:none}
+.step.cur{background:#fff;color:var(--navy);padding-bottom:18px}
+.step.cur .n{background:var(--yellow);color:var(--navy)}
+.step:not(.cur):hover{background:rgba(255,255,255,.26)}
+.tabbody{background:#fff;padding:32px;border-radius:0 0 16px 16px}
+.tabbody.r{border-radius:16px}
+.stepbox .steps+.tabbody{border-top-right-radius:16px}
+.stepbox:has(.step:last-child.cur) .tabbody{border-top-right-radius:0!important}
+.tabbody h3{font-size:28px;font-weight:600;margin-bottom:24px}
+.opts{display:flex}
+.opt{flex:1;min-width:0;min-height:219px;padding:0 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.opt:first-child{padding-left:0}.opt:last-child{padding-right:0}
+.opt+.opt{border-left:1.5px solid var(--border)}
+.opt .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.opt h4{font-size:20px;font-weight:600;margin-bottom:6px}
+.opt p{font-size:15px;line-height:22px;color:var(--text2)}
+.ico32{width:32px;height:32px;position:relative}
+.ico32 img{position:absolute;inset:0;margin:auto}
+.tag{border:1.5px solid var(--border);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--text2);white-space:nowrap}
+.tag.g{border-color:var(--green);color:var(--green)}
+.helplist{display:flex;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);font-weight:600}
+.helplist>*{flex:1;min-width:0;padding:20px 28px;display:flex;flex-direction:column;gap:6px;min-height:84px}
+.helplist>*:first-child{padding-left:0}.helplist>*:last-child{padding-right:0}
+.helplist>*+*{border-left:1.5px solid var(--border)}
+.helplist b{font-size:17px;font-weight:600}
+.helplist a{font-size:15px;text-decoration:underline;text-underline-offset:2px;color:var(--blue)}
+.helplist a.r{color:var(--red)}
+.helplist.row{flex-direction:row;justify-content:space-between;align-items:center}
+.helplist.row>*{flex:none;min-height:0;padding:20px 0;border:0}
+.callnow{background:var(--red);color:#fff;border-radius:24px;padding:36px 40px;display:flex}
+.callnow>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.callnow>div:first-child{padding-right:40px}
+.callnow>div+div{padding-left:40px;border-left:1.5px solid rgba(255,255,255,.35)}
+.callnow .k{font-size:16px;font-weight:500;opacity:.85}
+.callnow .big{font-size:40px;line-height:46px;font-weight:600;letter-spacing:-.4px}
+.callnow .d{font-size:16px;opacity:.9;margin-bottom:14px}
+.bigcta{background:var(--blue);color:#fff;border-radius:24px;padding:36px 40px;display:flex}
+.bigcta .m{flex:1;min-width:0;padding-right:40px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.bigcta h3{font-size:32px;font-weight:600;letter-spacing:-.32px}
+.bigcta .m p{font-size:17px;opacity:.9}
+.bigcta .m .btn{margin-top:6px}
+.bigcta aside{width:300px;flex:none;padding-left:40px;border-left:1.5px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:6px}
+.bigcta aside small{font-size:12px;font-weight:600;opacity:.85}
+.bigcta aside .t{font-size:24px;line-height:30px;font-weight:600}
+.bigcta aside .t.s{font-size:26px;line-height:normal}
+.bigcta aside em{font-style:normal;font-size:13px;opacity:.85}
+.safety{border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);padding:14px 0;display:flex;gap:12px;align-items:center}
+.safety .i{width:24px;height:24px;position:relative;flex:none}
+.safety .i img{position:absolute;inset:0;margin:auto}
+.safety p{font-size:14px;color:var(--text2)}
+.safety b{font-size:15px;font-weight:600;color:var(--navy);display:block}
+.selector{display:flex;flex-direction:column;gap:8px}
+.selector .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.selector .row>b{font-weight:600;font-size:16px}
+.selector small{font-size:13px;color:var(--text2)}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1.5px solid var(--border);border-radius:999px;background:#fff}
+.seg button{padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-width:189px;color:var(--navy)}
+.seg button.on{background:var(--navy);color:#fff}
+.stepnav{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px}
+.visit{display:flex;gap:28px;align-items:flex-start}
+.visit .l{flex:1;display:flex;flex-direction:column;gap:10px}
+.visit h3{font-size:26px;margin:0}
+.vi{display:flex;gap:10px;align-items:flex-start;color:var(--text2)}
+@media (min-width:761px){
+  .visit .l{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px;align-items:start}
+  .visit .l>h3,.visit .l>div[style]{grid-column:1/-1}
+}
+@media (min-width:1181px){.visit .l{grid-template-columns:repeat(4,1fr)}}
+.vi .n{width:20px;height:20px;border:1.5px solid var(--blue);border-radius:999px;font-size:12px;font-weight:600;color:var(--navy);display:grid;place-items:center;flex:none;margin-top:1px}
+.vi b{display:block;font-size:14px;font-weight:600}.vi span{font-size:13px}
+.aside{width:300px;flex:none;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.aside small{font-size:12px;font-weight:600;color:var(--text2)}
+.aside b{font-size:17px;font-weight:600}
+.aside span{font-size:13px;color:var(--text2)}
+.stepbox .tabbody .aside{background:#fff;border:1px solid var(--border)}
+
+/* sections */
+.sec-before{border-top:1px solid var(--border);padding:72px var(--pad) 96px;display:flex;flex-direction:column;gap:36px}
+.sec-before h2{font-size:40px;font-weight:600;color:var(--navy-deep);letter-spacing:-.6px;line-height:1.2}
+.cols{display:flex;gap:80px}
+.cols>div{flex:1;min-width:0;border-top:2px solid var(--navy);padding-top:28px;display:flex;flex-direction:column;gap:24px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.trow h3{font-size:28px;font-weight:600;letter-spacing:-.14px;line-height:34px}
+.cols .desc{font-size:18px;line-height:26px}
+.lk{display:flex;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--border)}
+.lk:first-child{border-top:0}
+.lk .tx{flex:1;min-width:0;display:flex;gap:16px;align-items:center}
+.lk b{width:110px;font-size:17px;font-weight:600;flex:none}
+.lk .tx span{flex:1;font-size:16px;color:var(--text2)}
+.lk i{font-style:normal;color:var(--blue);font-weight:600;font-size:17px}
+.lk:hover i{transform:translateX(3px)}
+.now{border:2px solid var(--green-l);border-radius:14px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.now small{display:block;font-size:13px;font-weight:500;color:var(--text2)}
+.now b{font-size:20px;font-weight:600}
+.now .st{display:flex;gap:8px;align-items:center}
+.now .st img{width:10px;height:10px}
+.now .st b{color:var(--green);display:block}
+.now.closed{border-color:var(--border)}
+.now.closed .st b{color:var(--text2)}
+.now .dot{width:10px;height:10px;border-radius:50%;background:var(--green-l)}
+.now.closed .dot{background:#9aa6bb}
+.hrs>div{display:flex;justify-content:space-between;padding:10px 0;font-size:16px;border-top:1px solid var(--border)}
+.hrs>div:first-child{border-top:0}
+.hrs>div b{font-weight:600}.hrs>div span{font-weight:500}
+.hrs>div{position:relative}.hrs>div.today:before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--yellow)}
+.hrs .cl{font-weight:400;color:var(--text2)}
+.closedcall{font-weight:600;font-size:15px}.closedcall .tn{color:inherit}
+.else{border-top:2px solid var(--navy);padding-top:28px;display:flex;flex-direction:column;gap:16px}
+.else .eh{display:flex;flex-direction:column;gap:6px}
+.else h3{font-size:24px;line-height:30px;font-weight:600}
+.else .eh p{font-size:16px;line-height:22px;color:var(--text2)}
+.elist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.erow{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);min-height:44px}
+.erow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.erow b{font-size:16px;line-height:22px;font-weight:600}
+.erow .tx span{font-size:14px;line-height:19px;color:var(--text2)}
+.erow i{font-style:normal;font-weight:600;font-size:18px;flex:none}
+.erow:hover i{transform:translateX(2px)}
+.rowtoggle{display:none;align-items:center;gap:8px;width:100%;min-height:44px;padding:14px 0;text-align:left;font-weight:600;font-size:15px;line-height:20px}
+.rowtoggle span{flex:1}.rowtoggle svg{flex:none;transition:transform .15s}
+.rowtoggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.m-only{display:none}.card .ar{display:none}.mob-br{display:none}
+.strip{display:flex;gap:48px;align-items:center;padding:56px var(--pad)}
+.strip h3{font-size:28px;line-height:34px;font-weight:600;margin-bottom:8px}
+.strip .items{flex:1;display:flex;gap:16px;min-width:0}
+.item{flex:1;min-width:0;border:1.5px solid var(--border);border-radius:16px;padding:16px 20px 16px 16px;display:flex;gap:16px;align-items:center}
+.item .ic{width:56px;height:56px;flex:none;position:relative}
+.item .ic img{position:absolute;inset:0;width:100%;height:100%}
+.item b{display:block;font-size:16px;font-weight:600}
+.item span{font-size:13px;color:var(--text2)}
+footer{background:var(--navy);color:#fff;padding:36px var(--pad);display:flex;gap:32px;align-items:center}
+footer .lockup{font-size:20px;gap:8px}
+footer .lockup .lg{width:25px;height:30px}
+footer .lockup .lg img{left:-1.4px;width:25.9px;height:30px}
+.flinks{flex:1;display:flex;flex-direction:column;gap:37px}
+footer nav{display:flex;gap:20px;font-size:13px;font-weight:500;flex-wrap:wrap}
+footer nav.sec a{opacity:.8}
+footer nav a:hover{text-decoration:underline}
+footer p{font-size:12px}
+
+/* page body (non-flow) */
+.crumb{padding:10px var(--pad);font-size:13px;color:var(--text2);border-bottom:1px solid var(--border)}
+.crumb a:hover{text-decoration:underline}
+.pb{padding:36px var(--pad);display:flex;flex-direction:column;gap:32px}
+.pb h1{font-size:36px;font-weight:600}
+
+/* insurance explorer */
+.xp{display:flex;gap:32px;align-items:flex-start}
+.xp .side{display:flex;flex-direction:column;gap:16px;flex:none;width:612px}
+.holder{position:relative;width:612px;height:446px;background:var(--navy);border-radius:44px;filter:drop-shadow(0 10px 12px rgba(15,26,51,.16))}
+.holder>*{position:absolute}
+.holder .dash{left:12px;top:12px;width:588px;height:422px;border:1px dashed rgba(255,255,255,.22);border-radius:38px}
+.holder .ccard{left:23px;top:90px;width:565px;height:332px;background:#fff;border:1px solid var(--border);border-radius:28px}
+.holder .notch{left:277px;top:0;width:58px;height:17px;background:#fff;border-radius:0 0 17px 17px}
+.holder .slot{left:264.5px;top:36px;width:86px;height:17px;background:#fff;border-radius:999px}
+.holder .cl{left:79px;top:120px;width:480px;height:300px;position:absolute}
+.holder .cl>*{position:absolute;white-space:nowrap}
+.zone{border:1.5px dashed rgba(31,111,235,.7);border-radius:6px;background:none;cursor:pointer;padding:0}
+.zone.sel,.zone.sel:hover{background:#fff;border:2.5px solid var(--navy);box-shadow:none}
+.zone{background:rgba(31,111,235,.06);transition:background .15s,box-shadow .15s,border-color .15s}
+.zone:hover{border-style:solid;background:rgba(31,111,235,.16);box-shadow:0 0 0 3px rgba(31,111,235,.18)}
+.zone:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hot{background:var(--blue);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(15,26,51,.28);transition:box-shadow .15s,filter .15s}
+.hot:hover{filter:brightness(1.12);box-shadow:0 0 0 4px rgba(31,111,235,.28),0 2px 6px rgba(15,26,51,.28)}
+.hot:not(.sel){animation:hotpulse 2.2s ease-out infinite}
+.hot.sel{background:var(--yellow);border-color:var(--yellow);color:var(--navy);animation:none}
+
+.xp-wrap{position:relative;display:inline-block}
+.xp-pill{display:inline-flex;align-items:center;gap:8px;font:inherit;color:var(--blue);background:rgba(31,111,235,.10);border:2px solid var(--blue);border-radius:999px;padding:0 14px 0 16px;line-height:1.25;cursor:pointer;box-shadow:0 2px 0 rgba(31,111,235,.35);transition:background .15s,box-shadow .15s,transform .15s}
+.xp-pill:hover{background:rgba(31,111,235,.18);box-shadow:0 3px 0 rgba(31,111,235,.45),0 0 0 4px rgba(31,111,235,.15);transform:translateY(-1px)}
+.xp-pill:active{transform:translateY(1px);box-shadow:none}
+.xp-pill:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.xp-pill svg{flex:none}.xp-pill[aria-expanded="true"] svg{transform:rotate(180deg)}
+.xp-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:30;min-width:260px;background:#fff;border:1.5px solid var(--border);border-radius:14px;box-shadow:0 12px 28px rgba(15,26,51,.18);padding:6px;display:flex;flex-direction:column;font-size:16px;font-weight:500}
+.xp-menu[hidden]{display:none}
+.xp-menu button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-align:left;color:var(--navy)}
+.xp-menu button:hover{background:rgba(31,111,235,.10)}
+.xp-menu button.on{background:rgba(31,111,235,.14);font-weight:600}
+.xp-menu i{font-style:normal;width:24px;height:24px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none}
+/* card: bigger, more obvious hit areas */
+.zone{position:absolute;border-width:2px;background:rgba(31,111,235,.10)}
+.zone::before{content:"";position:absolute;inset:-5px}
+.zone:hover{background:rgba(31,111,235,.20);box-shadow:0 0 0 4px rgba(31,111,235,.22);transform:translateY(-1px)}
+.zone:active{transform:translateY(0)}
+.hot::after{content:"";position:absolute;inset:-10px;border-radius:999px}
+.hot{position:absolute}
+@keyframes hotpulse{0%{box-shadow:0 0 0 0 rgba(31,111,235,.55),0 2px 6px rgba(15,26,51,.28)}70%,100%{box-shadow:0 0 0 9px rgba(31,111,235,0),0 2px 6px rgba(15,26,51,.28)}}
+@media (prefers-reduced-motion:reduce){.hot:not(.sel){animation:none}}
+.hot{width:24px;height:24px;border-radius:999px;font-size:12px;font-weight:600;display:grid;place-items:center;cursor:pointer}
+
+.cl .f{font-size:11px;color:#22263a;font-weight:600}
+.cl .g{color:#3a3f52;font-weight:400}
+.cap{font-size:12px;color:var(--text2)}
+.toggle{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--text2)}
+.toggle .seg button{min-width:0;padding:6px 14px;font-size:13px;color:var(--text2)}
+.toggle .seg button.on{background:#fff;color:var(--navy)}
+.flist{display:flex;flex-direction:column;gap:6px}
+.flist button{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:500;text-align:left;border:1.5px solid transparent}
+.flist button .n{width:24px;height:24px;border-radius:999px;border:2px solid var(--blue);color:var(--blue);background:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none}
+.flist button.on{background:#fff;border-color:var(--border);font-weight:600}
+.flist button.on .n{background:var(--blue);color:#fff}
+.flist button:hover:not(.on){border-color:var(--border)}
+.flist .se{display:none}
+.fpanel{flex:1;min-width:0;background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.fpanel h3{font-size:30px;font-weight:600}
+.fpanel .lead2{font-size:17px;line-height:26px;color:var(--text2)}
+.ex{border:1.5px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ex .art{border:1.5px solid var(--border);border-radius:12px;overflow:hidden;background:#dff0f8}
+.ex .art img{width:100%;height:auto}
+.pat{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px}
+.pat i{font-style:normal;width:26px;height:26px;border-radius:999px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.pay{border:1px dashed var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pay b{font-size:36px;font-weight:600;color:var(--blue)}
+.pay span{font-size:14px;color:var(--text2)}
+.cmp .hd{display:flex;gap:8px;align-items:baseline}
+.cmp .hd b{font-size:16px}.cmp .hd span{font-size:14px;color:var(--text2)}
+.tiers{display:flex;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);margin-top:12px}
+.tiers>div{flex:1;min-width:0;padding:16px;display:flex;flex-direction:column;gap:4px}
+.tiers>div:first-child{padding-left:0}
+.tiers>div+div{border-left:1.5px solid var(--border)}
+.tiers small{font-size:14px;font-weight:500;color:var(--text2)}
+.tiers b{font-size:22px;font-weight:600}
+.tiers span{font-size:13px;color:var(--text2)}
+.pn{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.pn button{font-weight:600}
+.pn button:first-child{color:var(--text2)}
+.contact4{display:flex;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);font-weight:600}
+.contact4>div{flex:1;min-width:0;padding:20px 28px;display:flex;flex-direction:column;gap:6px;min-height:107px}
+.contact4>div:first-child{padding-left:0}
+.contact4>div+div{border-left:1.5px solid var(--border)}
+.contact4 small{font-size:12px;color:var(--text2)}
+.contact4 span{font-size:16px}
+h2.h22{font-size:22px;font-weight:600}
+
+/* generic */
+.tbd{padding:60px var(--pad);color:var(--text2)}
+
+
+/* services */
+.hl{display:flex;align-items:center;gap:8px;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);padding:12px 0;font-size:14px}
+.hl .tx{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hl .tx>b{font-weight:400;color:var(--text2)}
+.hl .tx>span,.hl .hlk{font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.hl>i{display:none}
+.note-card{border:1px solid #c9d4e3;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.note-card b{font-size:16px;line-height:22px;font-weight:600}.note-card p{font-size:15px;line-height:21px}
+.svc-sec{display:flex;flex-direction:column;gap:16px}
+.svc-sec .eh{display:flex;flex-direction:column;gap:6px}
+.svc-sec h2{font-size:28px;line-height:34px;font-weight:600}.svc-sec .eh p{font-size:16px;line-height:22px}
+.svc-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}.svc-top .svc-search{flex:0 1 560px}
+.svc-search{display:flex;align-items:center;gap:10px;width:560px;max-width:100%;background:#fff;border:1.5px solid #9aa8bf;border-radius:999px;padding:6px 6px 6px 16px}
+.svc-search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;line-height:22px;background:none}
+.svc-search button{background:var(--navy);color:#fff;font-weight:600;font-size:15px;line-height:20px;padding:12px 18px;border-radius:999px;min-height:44px}
+.svc-none{font-size:15px;line-height:21px}
+.sgroups{display:flex;gap:24px;align-items:flex-start}
+.scol{flex:1;min-width:0;display:flex;flex-direction:column;gap:32px}
+.sgroup{display:flex;flex-direction:column;gap:8px}
+.ghead{display:flex;align-items:center;gap:12px;text-align:left;cursor:default;width:100%}
+.ghead .tx{flex:1;display:flex;flex-direction:column;gap:2px}.ghead b{font-size:17px;line-height:22px;font-weight:600}.ghead small{display:none;font-size:14px;line-height:19px;color:var(--text2)}
+.ghead svg{display:none}
+.slist{border:1px solid #c9d4e3;border-radius:12px;overflow:hidden;background:#fff}
+.svc{border-bottom:1px solid var(--border)}.svc:last-child{border-bottom:0}
+.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:14px 16px;text-align:left}
+.srow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.srow b{font-size:16px;line-height:22px;font-weight:600}.srow .tx span{font-size:14px;line-height:19px;color:var(--text2)}
+.srow svg{flex:none;transition:transform .15s}.svc.open .srow svg,.ghead[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sdet{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.sdet dl{display:flex;flex-direction:column;gap:2px}
+.sdet dt{font-size:13px;line-height:18px;color:var(--text2)}.sdet dd{font-size:15px;line-height:21px}
+.sdet .acts{display:flex;flex-wrap:wrap;gap:8px}
+.svc-call{font-size:15px;line-height:21px}
+.blk{display:flex;flex-direction:column;gap:16px}
+.contact4.c4l small{font-size:12px;color:var(--text2)}
+.c4a{display:flex;align-items:center;gap:12px}.c4a .tx{flex:1;display:flex;flex-direction:column;gap:6px}.c4a i{display:none}
+.c4a em{font-style:normal;font-size:13px}.contact4>div>span{font-size:16px}
+.contact4.c4l>div{min-height:109px}
+.hl-t{flex-wrap:wrap}.hl-t .tx>b a{font-weight:600}
+
+@media (max-width:1180px){
+  :root{--pad:40px}
+  .sr-body{flex-direction:column;gap:24px;align-items:stretch}.sr-best{width:100%}
+  .cards{flex-wrap:wrap}.card{flex:1 1 30%}
+  .xp{flex-direction:column}.xp .side{width:100%;max-width:612px}
+  .opts{flex-direction:column}.opt,.opt:first-child,.opt:last-child{padding:20px 0;min-height:0}.opt+.opt{border-left:0;border-top:1.5px solid var(--border)}
+  .helplist{flex-direction:column}.helplist>*,.helplist>*:first-child,.helplist>*:last-child{padding:16px 0;min-height:0}.helplist>*+*{border-left:0;border-top:1.5px solid var(--border)}
+  .callnow,.bigcta{flex-direction:column;gap:28px}
+  .callnow>div:first-child,.bigcta .m{padding-right:0}
+  .callnow>div+div,.bigcta aside{padding-left:0;border-left:0;border-top:1.5px solid rgba(255,255,255,.35);padding-top:24px;width:auto}
+  .cols{flex-direction:column;gap:48px}
+  .elist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sgroups{flex-direction:column;gap:20px;align-items:stretch}.scol{display:contents}
+  .strip{flex-direction:column;align-items:flex-start}.strip .items{flex-direction:column;width:100%}
+  .visit{flex-direction:column}.aside{width:100%}
+  .contact4{flex-wrap:wrap}.contact4>div{flex:1 1 45%}
+}
+@media (max-width:760px){
+  :root{--pad:20px}
+  .nav{flex-wrap:wrap;gap:12px;padding:14px var(--pad)}
+  .lockup{font-size:17px}
+  .menu-btn{display:block;margin-left:auto;font-weight:600;font-size:14px;padding:8px 14px;border:1.5px solid var(--border);border-radius:999px}
+  .nav-links{display:none;flex-basis:100%;flex-direction:column;gap:0;align-items:stretch}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 0;border-top:1px solid var(--border);font-size:16px}
+  .hero{padding:32px var(--pad)}
+  .hero h1{font-size:24px;line-height:30px;letter-spacing:-.48px}
+  .hero p.sub{font-size:16px;line-height:22px}
+  /* situation picker: emergency row first, then one bordered list */
+  .cards{flex-direction:column;gap:0}
+  .card,.card:hover{flex:none;flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:0;border-bottom:1px solid var(--border);min-height:44px;transform:none;box-shadow:none}
+  .card .top{flex:none}.card .kick{display:none}
+  .card .ic{width:28px;height:28px}.card .ic img{width:18.67px;height:18.67px}
+  .card .ic-tile{width:32px;height:32px}.card .ic-tile>span{width:22.4px!important;height:22.4px!important}.card .ic-tile img{width:18.67px;height:18.67px}
+  .card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .card h3{font-size:14px;line-height:19px}.card p{font-size:14px;line-height:19px}
+  .card .ar{display:block;font-style:normal;font-weight:600;font-size:17px;line-height:23px;flex:none;color:var(--navy)}
+  .card.em{order:-1;border-radius:16px;border-bottom:0;margin-bottom:12px}.card.em .ar{color:var(--red)}
+  .card:nth-child(1){border-radius:16px 16px 0 0}.card:nth-child(5){border-radius:0 0 16px 16px;border-bottom:0}
+  .search{padding-left:16px;gap:10px}.search button{padding:12px 20px}
+  .tabsbar{overflow-x:auto;flex-wrap:nowrap;padding:12px var(--pad)}.tabsbar .back{display:none}
+  .pp{padding:28px var(--pad)}.pp h2.h32{font-size:26px}
+  .callnow .big{font-size:32px;line-height:38px}
+  .bigcta{padding:28px 22px}.bigcta h3{font-size:26px}
+  .callnow{padding:28px 22px}
+  .sec-before{padding:40px var(--pad);gap:16px}.sec-before h2{font-size:20px;line-height:26px;letter-spacing:-.3px}
+  .cols{gap:40px}.cols>div{border-top-width:2px;padding-top:20px;gap:20px}
+  .trow h3{font-size:17px;line-height:23px;letter-spacing:-.085px}
+  .cols .desc{font-size:16px;line-height:22px;margin-top:-14px}
+  .m-only{display:inline-flex;align-self:flex-start}.mob-br{display:inline}
+  .lks{border:1px solid #c9d4e3;border-radius:12px;overflow:hidden}
+  .lk{padding:14px 16px;border-top:0;border-bottom:1px solid var(--border);gap:12px;min-height:44px}.lk:last-child{border-bottom:0}
+  .lk .tx{flex-direction:column;align-items:flex-start;gap:2px}.lk b{width:auto;line-height:23px}.lk .tx span{flex:none;font-size:14px;line-height:19px}
+  .lk i{color:var(--navy);font-size:18px}
+  .now{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}.now b{font-size:17px;line-height:23px}.now .st{gap:8px}
+  .hrs>div{font-size:15px;line-height:20px;padding:10px 0}.hrs>div.today:before{left:-12px}
+  .hrs:not(.open){display:none}
+  .hrs-toggle{display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.hrs-toggle[aria-expanded="true"]{border-bottom:0}
+  .closedcall{font-size:16px;line-height:22px}.closedcall .tn{color:var(--blue)}
+  .else{border-top-width:2px;padding-top:20px;gap:12px}
+  .else h3{font-size:17px;line-height:22px}.else .eh{gap:6px}
+  .elist{display:block;border:1px solid #c9d4e3;border-radius:12px;overflow:hidden}
+  .erow{padding:14px 16px}
+  .elist:not(.open) .erow:nth-child(n+5){display:none}
+  .elist .sm-row{display:flex;padding:14px 16px;border-bottom:0}
+  /* services: one bordered accordion of 4 groups */
+  .svc-sec h2{font-size:20px;line-height:26px}.svc-search{width:100%}.svc-top{flex-direction:column;align-items:stretch;gap:12px}.svc-top .svc-search{flex:none}
+  .sgroups{gap:0;border:1px solid #c9d4e3;border-radius:12px;overflow:hidden;background:#fff;align-items:stretch}
+  .sgroup{gap:0;border-bottom:1px solid var(--border)}.sgroup.last{border-bottom:0}
+  .ghead{padding:14px 16px;min-height:44px;cursor:pointer}.ghead small{display:block}.ghead svg{display:block;flex:none;transition:transform .15s}
+  .slist{border:0;border-radius:0;border-top:1px solid var(--border)}
+  .sgroup:not(.open) .slist{display:none}
+  .svc-search input{font-size:16px}
+  .hl{border:1px solid #c9d4e3;border-radius:12px;padding:14px 16px;gap:12px}
+  .hl .tx{flex:1;flex-direction:column;align-items:flex-start;gap:2px}
+  .hl .tx>b{font-size:16px;line-height:22px;font-weight:600;color:var(--navy)}
+  .hl .tx>span,.hl .hlk{font-size:14px;line-height:19px;font-weight:500;text-decoration:none}
+  .hl .hlk{display:inline-flex;align-items:center;min-height:44px}
+  .hl>i{display:block;font-style:normal;font-weight:600;font-size:18px;flex:none}
+  .contact4.c4l{border:1px solid #c9d4e3;border-radius:12px;overflow:hidden}
+  .contact4.c4l>div{padding:14px 16px;min-height:0;gap:2px}.contact4.c4l>div+div{border-top:1px solid var(--border)}
+  .c4a{width:100%}.c4a .tx{gap:2px}.c4a i{display:block;font-style:normal;font-weight:600;font-size:18px;flex:none}
+  .c4a .tx small{font-size:16px;line-height:22px;color:var(--navy)}.c4a .tx>span{font-size:14px;line-height:19px}.c4a em{font-size:14px;line-height:19px;font-weight:500;text-decoration:none}
+  .contact4.c4l small{font-size:13px;line-height:18px}.contact4.c4l>div>span{font-size:16px;line-height:22px}.contact4.c4l .sub{font-size:13px;line-height:18px}
+  .contact4.c4l .telnum{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  .bignum{font-size:32px;text-decoration:underline;text-underline-offset:3px}
+  .c3>div+div{border-top:1px solid rgba(255,255,255,.35)!important;padding-top:16px!important}
+  .strip{padding:40px var(--pad);flex-direction:column;align-items:stretch;gap:16px}
+  .strip h3{font-size:20px;line-height:26px;margin-bottom:0}
+  .strip .link{display:flex;align-items:center;min-height:44px;font-size:14px}
+  .strip .items{gap:0;border-top:1px solid var(--border)}
+  .item{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 0;gap:14px}
+  .item .ic{width:36px;height:36px}.item span{font-size:13px;line-height:18px}.item b{line-height:22px}
+  footer{flex-direction:column;align-items:flex-start;gap:16px;padding:24px var(--pad)}
+  footer .lockup{padding-top:16px;font-size:18px}
+  .flinks{gap:0;width:100%}.flinks nav{padding-top:16px;gap:8px 20px;line-height:18px}
+  footer p{font-size:13px;line-height:18px;padding-top:0}
+  .pb{padding:24px var(--pad) 40px}.pb h1{font-size:24px;line-height:30px}
+  .seg{display:flex;border-radius:999px;width:100%}.seg button{min-width:0;flex:1;min-height:44px;font-size:15px;padding:10px 12px}
+  .holder{transform-origin:top left}
+  .xp .side{overflow:visible;width:100%}
+  .visit h3{font-size:22px}
+  .contact4>div{flex:1 1 100%;padding:16px 0;min-height:0}.contact4>div+div{border-left:0;border-top:1.5px solid var(--border)}
+  .tiers{flex-direction:column}.tiers>div,.tiers>div:first-child{padding:14px 0}.tiers>div+div{border-left:0;border-top:1.5px solid var(--border)}
+}
+
+
+/* situation pages: step list, folded picker, sticky step bar */
+.tabbody h3.h26{font-size:26px;margin:0}.tabbody h3.mb12{margin-bottom:12px}
+.step .se{display:none}
+.nav-search{display:none}.has-sub .nav-search{display:inline-flex}
+.has-sub .hero{display:none}
+.sitfold,.stepbar{display:none}
+.helplist .tx{display:flex;flex-direction:column;gap:6px}.helplist .ar{display:none}
+.helplist.row>div{flex:1}.helplist.row .tx{flex-direction:row;justify-content:space-between;align-items:center;width:100%}
+
+/* find care */
+.btn.sm{min-height:0;padding:10px 16px;font-size:14px}
+.searchrow{background:#fff;border:1.5px solid #a9b6cb;border-radius:999px;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;box-shadow:0 2px 6px rgba(15,26,51,.06)}
+.searchrow input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;background:none}
+.searchrow .dv{width:1.5px;height:28px;background:var(--border)}
+.searchrow .near{font-size:15px;font-weight:500;white-space:nowrap;padding:0 8px 0 4px}.searchrow .near small{font-size:13px;color:var(--text2);font-weight:400}
+.searchrow .sbtn{background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:12px 24px;border-radius:999px}
+.toc>b{font-size:13px;font-weight:600;display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.strip911{background:var(--red);color:#fff;border-radius:12px;padding:16px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.strip911 b{display:block;font-size:16px;font-weight:600}.strip911 span{font-size:14px}
+.strip911 .btn{color:var(--navy);flex:none}
+.rm{display:flex;gap:24px;align-items:flex-start}
+.results{flex:1;min-width:0}
+.rhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;gap:12px}
+.rhead b{font-size:18px;font-weight:600}.rhead span{font-size:14px;color:var(--text2)}
+.place{display:flex;gap:16px;align-items:center;padding:18px 0;border-top:1.5px solid var(--border)}
+.place:last-child{border-bottom:1.5px solid var(--border)}
+.place[hidden]{display:none}
+.place .pin{width:28px;height:28px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;flex:none}
+.place .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.place h4{font-size:18px;font-weight:600}
+.place .meta{font-size:14px;font-weight:500;color:var(--text2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.place .meta b{color:var(--navy);font-weight:600}
+.place .meta .sep{font-weight:400}
+.place .innet{color:var(--green);font-weight:600}
+.place p{font-size:15px;line-height:22px}
+.place .acts{display:flex;gap:8px;flex:none}
+.note{font-size:14px;color:var(--text2);margin-top:12px}
+.more{margin-top:12px;font-size:15px}
+.fmap{position:relative;flex:none;width:440px;background:#f4f6fa;border:1.5px solid var(--border);border-radius:16px;overflow:hidden}
+.fmap[hidden]{display:none}
+.fmap i{position:absolute;background:#fff}
+.fmap .mp{position:absolute;width:28px;height:28px;border-radius:999px;border:2px solid #fff;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.fmap .you{position:absolute;left:168.5px;top:198.5px;background:var(--blue);color:#fff;border-radius:999px;padding:6px 12px 6px 10px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.fmap .you s{width:8px;height:8px;border-radius:50%;background:#fff;display:block}
+@media (max-width:1180px){.rm{flex-direction:column}.fmap{width:100%;max-width:440px}.place{flex-wrap:wrap}.place .acts{flex-basis:100%;padding-left:44px}}
+@media (max-width:760px){.strip911{flex-direction:column;align-items:flex-start}.contact4 .c3,.c3{flex-direction:column;gap:20px}.c3>div{padding:0!important;border-left:0!important}.rhead{flex-direction:column;align-items:flex-start;gap:4px}}
+
+
+.map911{position:absolute;left:12px;top:14px;z-index:2;background:var(--red);color:#fff;font-weight:600;font-size:14px;line-height:20px;border-radius:999px;padding:10px 16px;min-height:44px;display:none;align-items:center}
+.fmap .mp.sel{background:var(--yellow)!important;color:var(--navy);width:34px;height:34px;margin:-3px 0 0 -3px;box-shadow:0 0 0 3px #fff;z-index:1}
+.fmap .mp{background:var(--navy);cursor:pointer}.fmap .mp:after{content:"";position:absolute;inset:-8px}.place.flash{outline:2px solid var(--yellow);outline-offset:2px}.fmap.er .mp{background:var(--red)}
+.mfc .chg,.mfc .cnt,.mfc-lbl{display:none}
+
+
+.bignum{display:block;font-size:48px;font-weight:600;letter-spacing:-.48px;line-height:1.2}
+.contact4 .sub{font-size:13px;font-weight:400}
+.telnum{color:inherit}
+
+
+.hot{transform:scale(var(--hs,1))}
+
+
+/* site search */
+.sr-pb{padding-top:36px}body.on-search .nav-search{display:none}
+.sr-best .btn{font-size:14px;min-height:40px;padding-top:9px;padding-bottom:9px}
+.srbar{display:flex;align-items:center;gap:12px;width:800px;max-width:100%;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:6px 6px 6px 20px}
+.srbar input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;line-height:22px;background:none}
+.sr-x{width:24px;height:24px;border-radius:50%;background:#e3e8f0;display:grid;place-items:center;flex:none}
+.sr-go{background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:12px 24px;border-radius:999px;min-height:44px}
+.sr-count{font-size:14px;line-height:19px;color:var(--text2)}
+.sr-body{display:flex;gap:40px;align-items:flex-start}
+.sr-best{flex:none;width:520px;max-width:100%;border:2px solid var(--navy);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sr-tag{background:var(--yellow);color:var(--navy);font-size:12px;line-height:16px;font-weight:600;border-radius:999px;padding:4px 10px}
+.sr-best h2{font-size:24px;line-height:30px;font-weight:600}.sr-best p{font-size:16px;line-height:22px}
+.sr-best .acts{display:flex;flex-wrap:wrap;gap:8px}.sr-best .btn{white-space:nowrap;padding-left:16px;padding-right:16px}
+.sr-more{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.sr-more h3{font-size:20px;line-height:26px;font-weight:600}
+.sr-list{border:1px solid #c9d4e3;border-radius:12px;overflow:hidden;background:#fff}
+.sr-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);min-height:44px}.sr-row:last-child{border-bottom:0}
+.sr-row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sr-row small{font-size:13px;line-height:18px;color:var(--text2)}.sr-row b{font-size:16px;line-height:22px;font-weight:600}.sr-row .tx>span{font-size:14px;line-height:19px;color:var(--text2)}
+.sr-row i{font-style:normal;font-weight:600;font-size:18px;flex:none}
+.sr-ask{display:none}.sr-empty{display:flex;flex-direction:column;gap:12px;max-width:560px}
+.sr-empty h2{font-size:24px;line-height:30px;font-weight:600}.sr-empty p{font-size:16px;line-height:22px}
+.sr-empty h3{font-size:17px;line-height:23px;font-weight:600;margin-top:8px}
+
+/* mobile chrome */
+.mob{display:none}
+.mfc,.mcard,.sheet-bg{display:none}
+.mmenu{position:fixed;inset:82px 0 0 0;z-index:100;background:#fff;display:none;flex-direction:column;overflow:auto}
+.mmenu:not([hidden]){display:flex}
+.mm-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)}
+.mm-x{width:40px;height:40px;display:grid;place-items:center}
+.menu-btn{width:40px;height:40px;place-items:center;display:none}
+.mm-body{padding:20px;display:flex;flex-direction:column;gap:24px}
+.mm-body .search{border:1.5px solid #a9b6cb}
+.mm-links a{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-size:20px;line-height:26px;font-weight:600;border-top:1px solid var(--border);position:relative}
+.mm-links a:last-child{border-bottom:1px solid var(--border)}
+.mm-links a em{font-style:normal;font-size:14px;font-weight:400;color:var(--text2)}
+.mm-links a i{font-style:normal;font-size:18px}
+.mm-links a.on:before{content:"";position:absolute;left:-20px;top:12px;bottom:12px;width:4px;background:var(--yellow)}
+.mm-now{display:block;padding:16px 18px;border-radius:12px;border-width:1.5px}
+.mm-st{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.mm-st b{font-size:16px;color:var(--green)}.mm-st small{font-size:14px;color:var(--text2);display:inline}
+.mm-addr{font-size:14px;color:var(--text2);margin-bottom:12px}
+.mm-btns{display:flex;gap:10px;flex-wrap:wrap}
+.mm-now.closed .mm-st b{color:var(--text2)}
+@media (max-width:760px){
+  .dsk{display:none!important}.mob{display:inline!important}
+  .emerg-bar{flex-wrap:nowrap;justify-content:space-between;align-items:center}
+  .emerg-bar b.mob{font-weight:600}.emerg-bar .eg{font-size:18px}
+  .cmu-bar{font-size:12px}
+  .nav{flex-wrap:nowrap;gap:12px;padding:12px var(--pad);border-bottom:1px solid var(--border)}
+  .menu-btn{display:grid;margin-left:auto;border:0!important;padding:0!important}
+  .nav-links{display:none!important}
+  .lockup .lg{flex:none}
+  /* Find Care mobile controls */
+  .mfc{display:flex;flex-direction:column;gap:10px}
+  .mfc-row{display:flex;gap:10px}
+  .mfc-near,.mfc-type{border:1.5px solid #a9b6cb;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:8px;text-align:left;background:#fff}
+  .mfc-near{flex:1;min-width:0}.mfc-near small{display:block;font-size:12px;color:var(--text2);line-height:1}.mfc-near b{font-size:16px;font-weight:600}
+  .mfc-type{flex:1;justify-content:space-between;border-color:var(--navy);font-weight:600;font-size:16px}
+  .mfc-seg{display:flex;border:1.5px solid var(--border);border-radius:999px;padding:3px}
+  .mfc-seg button{flex:1;display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;border-radius:999px;font-weight:600;font-size:15px}
+  .mfc-seg button.on{background:var(--navy);color:#fff}.mfc-seg button.on svg{stroke:#fff}
+  .toc{display:none}
+  .fc-map-mode .results{display:none}
+  .fc-map-mode .fmap{display:block;width:calc(100% + 2*var(--pad));max-width:none;height:560px!important;border-radius:0;margin:0 calc(-1*var(--pad))}
+  .fc-map-mode .fmap[hidden]{display:none}
+  .fmap{display:none}
+  .fc-list-mode .fmap{display:none!important}
+  .mcard{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;border-radius:18px;padding:12px 18px 16px;box-shadow:0 8px 30px rgba(15,26,51,.25);display:none;flex-direction:column;gap:6px}
+  .mcard:not([hidden]){display:flex}
+  .mcard .grab,.sheet .grab{display:block;width:36px;height:4px;border-radius:99px;background:#c9d3e4;margin:0 auto 6px}
+  .mc-t{display:flex;gap:10px;align-items:center}.mc-t h4{font-size:18px;font-weight:600}
+  .mcard .pin{background:var(--yellow);color:var(--navy);width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+  .mcard .meta{font-size:14px;color:var(--text2);font-weight:500}.mcard p{font-size:15px}
+  .mcard .acts{display:flex;gap:8px;margin-top:4px}
+  .mc-nav{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--text2)}
+  .sheet-bg{position:fixed;inset:0;z-index:120;background:rgba(14,35,80,.45);align-items:flex-end}
+  .sheet-bg:not([hidden]){display:flex}
+  .sheet{background:#fff;border-radius:24px 24px 0 0;padding:12px 20px 24px;width:100%;max-height:90vh;overflow:auto}
+  .sh-h{display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px}.sh-h h3{font-size:22px;font-weight:600}.sh-h button{font-size:22px;width:36px;height:36px}
+  .sh-l button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--border);font-size:17px;text-align:left}
+  .sh-l button:last-child{border-bottom:0}
+  .sh-l .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;flex:none}
+  .sh-l button.on{font-weight:600}.sh-l button.on .rd:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy)}
+  .sh-go{width:100%;margin-top:12px;padding:16px}
+
+  /* situation pages (mobile): folded picker, vertical steps, helplists as bordered rows */
+  .tabsbar,.nav-search{display:none!important}
+  .sitfold:not([hidden]){display:flex;flex-direction:column;gap:8px;background:var(--blue);padding:16px var(--pad)}
+  .sf-sel{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:14px 16px}
+  .sf-sel .card,.sf-list .card{flex:1;min-width:0;padding:0;border:0;border-radius:0!important;margin:0!important;order:0!important;background:none;min-height:0}
+  .sf-list{background:#fff;border-radius:12px;overflow:hidden}
+  .sf-list .card{padding:14px 16px;border-bottom:1px solid var(--border);min-height:44px}.sf-list .card:last-child{border-bottom:0}
+  .pill-sel{background:var(--yellow);color:var(--navy);font-size:12px;line-height:16px;font-weight:600;border-radius:999px;padding:4px 10px;flex:none}
+  .sf-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:1px solid rgba(255,255,255,.55);border-radius:12px;padding:12px 16px;color:#fff;font-weight:600;font-size:15px;line-height:20px;text-align:left}
+  .sf-toggle span{flex:1}.sf-toggle svg{flex:none;transition:transform .15s}.sf-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .pp{padding:40px var(--pad);gap:20px}.pp h2.h32{font-size:20px;line-height:25px}.pp .lead{font-size:16px;line-height:22px}.headblk{gap:6px}
+  .stepbox{display:flex;flex-direction:column;gap:6px;padding:12px}
+  .steps{display:contents}
+  .step{order:0;flex:none;gap:12px;padding:12px 14px 12px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.7);font-size:15px;line-height:20px;min-height:44px}
+  .step:not(.cur):hover{background:rgba(255,255,255,.2)}
+  .step .n{width:24px;height:24px;background:none;border:1.5px solid rgba(255,255,255,.8);font-size:12px;line-height:16px}
+  .step .se{display:block;margin-left:auto;font-size:16px;font-weight:600}
+  .step.cur{order:1;background:#fff;border:0;padding:10px 14px 10px 12px;color:var(--navy)}
+  .step.cur .n{background:var(--yellow);border:0;color:var(--navy)}.step.cur .se{font-size:13px;color:var(--text2)}
+  .step.after{order:3}
+  .tabbody,.tabbody.r{order:2;padding:24px 20px;border-radius:16px}
+  .stepbox .steps+.tabbody{border-top-right-radius:16px}
+  .tabbody h3{font-size:17px;line-height:23px;margin-bottom:0}.tabbody.sb20 h3{font-size:20px;line-height:26px}
+  .tabbody h3.h26{font-size:20px;line-height:26px}.tabbody h3.mb12{margin-bottom:12px}
+  .tabbody>.opts,.tabbody>p{margin-top:20px}
+  .opts{gap:20px}.opt,.opt:first-child,.opt:last-child{padding:20px 0 0;min-height:0!important;gap:20px;border-left:0}.opt:first-child{padding-top:16px}.opt+.opt{border-top:1.5px solid var(--border)}
+  .opt .head{margin-bottom:20px}.opt h4{font-size:17px;line-height:23px}.opt p{font-size:16px;line-height:22px}
+  .split{flex-direction:column!important;gap:24px!important}
+  .helplist,.helplist.row{border:1px solid #c9d4e3;border-radius:12px;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-start;font-weight:600}
+  .helplist>*,.helplist>*:first-child,.helplist>*:last-child,.helplist.row>*{position:relative;display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px;min-height:44px;border:0}
+  .helplist>*+*{border-top:1px solid var(--border)}
+  .helplist .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .helplist b{font-size:16px;line-height:22px}
+  .helplist .tx a{font-size:14px;line-height:19px;font-weight:500;text-decoration:none}.helplist .tx a:after{content:"";position:absolute;inset:0}
+  .helplist .t2{font-size:14px;line-height:19px;font-weight:400}
+  .helplist .ar{display:block;font-style:normal;font-size:18px;flex:none}
+  .helplist.row .tx{flex-direction:column;align-items:flex-start;justify-content:flex-start;width:auto}
+  .stepnav{display:flex;justify-content:flex-start}.stepnav .btn{display:none}.stepnav a:first-child{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1.5px solid var(--navy);border-radius:999px;font-size:15px}
+  .selector .row{flex-direction:column;align-items:flex-start;gap:12px}.selector .row>b{font-size:16px;line-height:22px}.selector small{font-size:13px;line-height:18px}
+  .seg,.seg{flex-direction:row}
+  .stepbar:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(26,41,74,.12);padding:12px var(--pad);align-items:center;gap:12px}
+  .sb-w{flex:1;min-width:0;display:flex;flex-direction:column;white-space:nowrap}
+  .sb-w small{font-size:13px;line-height:18px;color:var(--text2)}.sb-w b{font-size:16px;line-height:22px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  body.has-stepbar{padding-bottom:78px}
+
+  /* Find Care (mobile): search, location row, type select, list/map toggle */
+  .searchrow{display:flex!important;flex-wrap:nowrap;border-radius:999px;padding:6px 6px 6px 16px;gap:10px}.searchrow input{flex:1 1 auto}.searchrow .dv,.searchrow .near{display:none}
+  .searchrow .sbtn{min-height:44px;padding:12px 20px}
+  .mfc{gap:16px}.mfc-row{flex-direction:column;gap:16px}
+  .mfc-near{width:100%;flex:none;border-radius:12px;padding:10px 16px;min-height:52px}
+  .mfc-near .nt{flex:1;text-align:left}.mfc-near .chg{display:inline;color:var(--blue);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:2px}
+  .mfc-tw{display:flex;flex-direction:column;gap:6px}.mfc-lbl{display:block;font-size:13px;line-height:18px;font-weight:600}
+  .mfc-type{width:100%;flex:none;border-radius:12px;min-height:48px;padding:10px 16px;gap:8px}.mfc-type span{flex:1;text-align:left}
+  .mfc-type .cnt{display:inline;font-style:normal;font-weight:400;font-size:14px;color:var(--text2)}
+  .fc-map-mode .strip911,.fc-map-mode .crumb,.fc-map-mode .headblk,.fc-map-mode .selector,.fc-map-mode .searchrow,.fc-map-mode #fc-help,.fc-map-mode #fc-help-er{display:none!important}
+  .fc-map-mode .pb{gap:12px;padding-top:16px}
+  .fc-map-mode .mfc-row{flex-direction:row;gap:10px}.fc-map-mode .mfc-near,.fc-map-mode .mfc-type{flex:1;min-width:0;border-radius:999px}
+  .fc-map-mode .mfc-near .chg,.fc-map-mode .mfc-lbl,.fc-map-mode .mfc-type .cnt{display:none}
+  .fc-map-mode .mfc-tw{flex:1;min-width:0}
+  .fc-map-mode .fmap.er .map911{display:inline-flex}
+  .place{gap:12px 12px;align-items:flex-start}.place .pin{width:24px;height:24px;font-size:12px;margin-top:2px}.place .acts{padding-left:36px}.place .acts .btn{min-height:44px;font-size:15px;padding:10px 18px}
+
+  /* Health Insurance (mobile) */
+  .hot.sel{background:var(--yellow);border-color:var(--yellow)}
+  .flist{gap:0;border:1px solid #c9d4e3;border-radius:12px;overflow:hidden}
+  .flist button{border:0;border-radius:0;border-bottom:1px solid var(--border);padding:12px 16px;min-height:49px}.flist button:last-child{border-bottom:0}
+  .flist button.on{background:#fff}.flist button.on .n{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+  .flist .se{display:block;margin-left:auto;font-size:18px;font-weight:600}.flist button.on .se{font-size:13px;font-weight:600;color:var(--text2)}
+  .flist button span:not(.n):not(.se){flex:0 1 auto}
+  .fpanel{padding:20px;border-radius:20px;gap:16px}.fpanel h3{font-size:20px;line-height:26px}.fpanel .lead2{font-size:16px;line-height:22px}
+  .pn{gap:12px}.pn button{min-height:44px;border:1.5px solid var(--navy);border-radius:999px;padding:10px 18px;font-size:15px}.pn button:first-child{color:var(--navy)}
+  .xp .side{gap:16px}
+
+  .sr-pb{padding-top:16px}.srbar{padding-left:16px;gap:10px}
+  .sr-best h2{font-size:20px;line-height:26px}.sr-best p{font-size:16px}
+  .sr-more h3{font-size:17px;line-height:23px}
+
+
+  body.on-search .nav{border-bottom:0}
+  [data-page="services"] .pb{gap:32px!important}
+  .pp>.helplist{margin-top:22px;overflow:visible;position:relative}
+  .pp>.helplist:before,.pp>.helplist:after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--border)}
+  .pp>.helplist:before{top:-22px}.pp>.helplist:after{bottom:-3px}
+  .cmu-btn{position:absolute;right:12px;top:14px;z-index:2;display:none;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;background:#fff;color:var(--navy);font-weight:600;font-size:14px;line-height:20px;box-shadow:0 4px 14px rgba(15,26,51,.18)}
+  .fc-map-mode .cmu-btn{display:inline-flex}
+  .fmap .you.pulse{animation:cmup .9s ease-out}
+  @keyframes cmup{0%{box-shadow:0 0 0 0 rgba(31,111,235,.6)}100%{box-shadow:0 0 0 16px rgba(31,111,235,0)}}
+  /* v3 mobile fixes */
+  .bigcta .bignum{font-size:28px;line-height:34px;white-space:nowrap}
+  .bigcta[style]{padding:24px!important;gap:20px!important}
+  .crumb{border-bottom:0}
+  .seg button{flex:1 1 auto;white-space:nowrap;padding:10px 14px}
+  .tabbody .aside{border:0;background:none;padding:12px 18px}
+  .safety .tl{color:var(--blue)}
+  .stepbox .tabbody,.stepbox .tabbody.r{padding-top:40px}
+  .tabbody .split>div[style*="padding:24px"]{padding:8px 0!important}
+  .toggle .seg{width:100%!important}.toggle .seg button{width:auto!important;flex:1 1 auto;white-space:nowrap;font-size:14px;color:var(--text2)}.toggle .seg button.on{color:var(--navy)}
+  .zone{border:1.5px solid var(--blue)}.zone.sel{border:2.5px solid var(--navy)}
+  .holder{background:transparent;filter:none}.holder .dash,.holder .notch,.holder .slot{display:none}
+  .holder .ccard{box-shadow:0 4px 14px rgba(15,26,51,.12)}
+  #holder{overflow:visible}
+  .sr-best{gap:10px;padding:20px}
+  .sr-more .sr-ask{display:block}.sr-res .sr-row.nurse{display:none}
+  body.noscroll{overflow:hidden}
+}
+
+@media (max-width:440px){.fmap.er .cmu-btn span{display:none}.fmap.er .cmu-btn{padding:10px 14px}}
+@media (max-width:760px){.toggle{flex-wrap:wrap}.toggle .seg{flex-direction:row;width:auto;border-radius:999px}.toggle .seg button{width:auto}}
+
 </style>
 </head>
 <body>
 
-<style>
-.note{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
-.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
-.nav nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
-.nav nav a[aria-current=page]{background:var(--pale);color:var(--red)}
-.nav a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-</style>
-<div class="note">Student concept prototype — CMU MDes Studio. Not the official University Health Services site.</div>
+<div class="cmu-bar">Carnegie Mellon University</div>
+<div class="emerg-bar"><b class="dsk">Emergency? On campus: CMU Police <a href="tel:4122682323">412-268-2323</a> · Off campus: 911</b><b class="mob">Emergency? Campus <a href="tel:4122682323">412-268-2323</a> · Off campus 911</b><a href="#/emergency" class="eg"><span class="dsk">Emergency guidance →</span><span class="mob" aria-label="Emergency guidance">→</span></a></div>
 <header class="nav">
-  <a class="brand" href="#home">UHS</a>
-  <nav><a href="#home" data-v="home">Home</a><a href="#insurance" data-v="insurance">Insurance</a><a href="#clinics" data-v="clinics">Off-campus care</a></nav>
+  <a class="lockup" href="#/"><span class="lg"><img src="assets/logo.svg" alt="" class=""></span><span class="dsk">University Health Services</span><span class="mob">UHS</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1b2a49" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+  <nav class="nav-links" id="navlinks">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/find-care" data-nav="find-care">Find Care</a>
+    <a href="#/services" data-nav="services">Services</a>
+    <a href="#/insurance" data-nav="insurance">Health Insurance</a>
+    <a href="#/contact" data-nav="contact">Contact UHS</a>
+  </nav>
+  <a class="btn line nav-search" href="#/search" aria-label="Search the site">Search</a>
 </header>
-
-<main id="home">
-<style>
-.hero{text-align:center}
-.hero h1{font-size:clamp(34px,7vw,52px);margin-top:12px}
-.hero p{color:var(--soft);font-size:17px;max-width:34em;margin:16px auto 0}
-.kit{display:block;width:min(100%,360px);margin:28px auto 0}
-.lid{transform-origin:180px 92px;animation:open 1.4s .3s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes open{from{transform:rotate(0)}to{transform:rotate(-14deg)}}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red);border:1.5px solid var(--red);border-radius:99px;padding:4px 12px}
-.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.paths>*{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none}
-.paths b{display:block;font-size:17px;margin-bottom:4px}
-.paths span{color:var(--soft);font-size:15px}
-a.paths-link b{color:var(--red)}
-@media(max-width:600px){.paths{grid-template-columns:1fr}}
-</style>
-<section class="band hero"><div class="wrap">
-  <span class="tag">Coming soon</span>
-  <h1>Care at CMU, one tap away</h1>
-  <p>We're rebuilding the front door to University Health Services so you can find what you need — and book it — without getting lost.</p>
-  <svg class="kit" viewBox="0 0 360 230" role="img" aria-label="An open first-aid kit">
-    <ellipse cx="180" cy="214" rx="150" ry="10" fill="var(--line)"/>
-    <rect x="40" y="92" width="280" height="118" rx="18" fill="var(--red)"/>
-    <rect x="40" y="92" width="280" height="22" rx="10" fill="#b52a22"/>
-    <rect x="70" y="128" width="220" height="62" rx="12" fill="var(--card)"/>
-    <rect x="86" y="146" width="120" height="10" rx="5" fill="var(--ink)" opacity=".85"/>
-    <rect x="86" y="164" width="80" height="8" rx="4" fill="var(--soft)" opacity=".6"/>
-    <circle cx="262" cy="159" r="14" fill="var(--red)"/>
-    <path d="M256 159h12M263 153l6 6-6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <g class="lid">
-      <rect x="40" y="40" width="280" height="56" rx="16" fill="#e8574e"/>
-      <rect x="150" y="26" width="60" height="18" rx="8" fill="none" stroke="#b52a22" stroke-width="7"/>
-      <rect x="171" y="52" width="18" height="34" rx="3" fill="#fff"/>
-      <rect x="163" y="60" width="34" height="18" rx="3" fill="#fff"/>
-    </g>
-  </svg>
-</div></section>
-<section class="band"><div class="wrap">
-  <h2>What's changing</h2>
-  <div class="paths">
-    <div><b>Book in one step</b><span>The appointment page is the first thing you see, not five clicks deep.</span></div>
-    <a class="paths-link" href="#urgent-care"><b>Need care now? →</b><span>In-network urgent care and ERs near campus, already filtered.</span></a>
-    <a class="paths-link" href="#insurance"><b>Insurance, in plain words →</b><span>Which plan you're on, what it covers and what a visit costs.</span></a>
+<div class="mmenu" id="mmenu" hidden>
+  <div class="mm-head"><a class="lockup" href="#/"><span class="lg"><img src="assets/logo.svg" alt="" class=""></span>UHS</a>
+    <button class="mm-x" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1b2a49" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l14 14M18 4L4 18"/></svg></button></div>
+  <div class="mm-body">
+    <form class="search" id="m-search" role="search"><img src="assets/icon-search.svg" alt="" class=""><input type="search" id="mq" placeholder="Flu shot, STI test, bill…" aria-label="Search"><button type="submit">Search</button></form>
+    <nav class="mm-links">
+      <a href="#/" data-nav="home"><span>Home</span><em>You’re here</em></a>
+      <a href="#/find-care" data-nav="find-care"><span>Find Care</span><i>→</i></a>
+      <a href="#/services" data-nav="services"><span>Appointments &amp; services</span><i>→</i></a>
+      <a href="#/insurance" data-nav="insurance"><span>Health Insurance</span><i>→</i></a>
+      <a href="#/contact" data-nav="contact"><span>Contact UHS</span><i>→</i></a>
+    </nav>
+    <div class="now mm-now" id="mm-now"><div><div class="mm-st"><span class="dot"></span><b id="mm-state">Open now</b><small id="mm-detail"></small></div>
+      <p class="mm-addr">UHS · 100 Tech Street, 3rd floor</p>
+      <div class="mm-btns"><a class="btn dark" href="tel:4122682157">Call 412-268-2157</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div></div>
   </div>
+</div>
+<main id="main">
+
+<section class="page" data-page="flow">
+
+<section class="hero" id="hero">
+  <h1>What’s going on?</h1>
+  <p class="sub"><span class="dsk">Find the right care, fast. </span>Pick the one closest to you.</p>
+  <div class="cards">
+    <a class="card " href="#/sick">
+  <div class="top"><span class="ic"><img src="assets/icon-visit.svg" alt="" width="26.7" height="26.7" class=""></span><span class="kick">At UHS</span></div>
+  <div class="tx"><h3>I feel sick or hurt</h3><p><span class="dsk">Cold, fever, pain, an injury, or something new</span><span class="mob">Cold, fever, pain or an injury</span></p></div><i class="ar" aria-hidden="true">→</i></a>
+    <a class="card em" href="#/emergency">
+  <div class="top"><span class="ic-tile"><span style="width:27px;height:27px;position:relative"><img src="assets/icon-emergency.svg" alt="" width="22.7" height="22.7" class=""></span></span><span class="kick">Right now</span></div>
+  <div class="tx"><h3>Emergency or urgent</h3><p>Someone is badly hurt, or it can’t wait</p></div><i class="ar" aria-hidden="true">→</i></a>
+    <a class="card " href="#/offcampus">
+  <div class="top"><span class="ic"><img src="assets/icon-find.svg" alt="" width="26.7" height="26.7" class=""></span><span class="kick">Off campus</span></div>
+  <div class="tx"><h3>See a doctor off campus</h3><p>With a UHS referral or on your own.</p></div><i class="ar" aria-hidden="true">→</i></a>
+    <a class="card " href="#/bill">
+  <div class="top"><span class="ic"><img src="assets/icon-card.svg" alt="" width="26.7" height="26.7" class=""></span><span class="kick">Insurance</span></div>
+  <div class="tx"><h3>A bill or insurance question</h3><p>EOBs, bills, what your plan covers</p></div><i class="ar" aria-hidden="true">→</i></a>
+    <a class="card " href="#/stressed">
+  <div class="top"><span class="ic"><img src="assets/icon-talk.svg" alt="" width="26.7" height="26.7" class=""></span><span class="kick">CaPS · Counseling</span></div>
+  <div class="tx"><h3>Stressed, anxious, or not okay</h3><p>Counseling through CaPS</p></div><i class="ar" aria-hidden="true">→</i></a>
+  </div>
+  <form class="search" id="site-search" role="search">
+    <img src="assets/icon-search.svg" alt="" class="">
+    <input type="search" id="q" placeholder="Or search: flu shot, STI test, referral, bill…" aria-label="Search">
+    <button type="submit">Search</button>
+  </form>
+</section>
+<div class="sitfold" id="sitfold" hidden></div>
+<div class="tabsbar" data-flow-tabs><span class="lbl">Your situation:</span><a class="chip on" href="#/sick">Sick or hurt</a><a class="chip" href="#/emergency">Emergency</a><a class="chip" href="#/offcampus">Off campus</a><a class="chip" href="#/bill">Bill / insurance</a><a class="chip" href="#/stressed">Stressed · CaPS ↗</a><a class="back" href="#/">↑ Back to top</a></div>
+<section class="pp flowpanel" data-panel="sick" data-tab="sick" hidden>
+<div class="headblk"><h2 class="h32">Get seen at UHS</h2><p class="lead">Most visits are by appointment. Same-day times are limited, so book early.</p></div>
+<div class="stepbox">
+  <div class="steps"><a class="step cur" href="#/sick"><span class="n">1</span>Book a visit</a><a class="step" href="#/sick/visit"><span class="n">2</span>Visit UHS</a><a class="step" href="#/sick/after"><span class="n">3</span>After your visit</a></div>
+  <div class="tabbody"><h3>Choose how to book</h3>
+    <div class="opts">
+      <div class="opt"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-book.svg" alt="" class=""></span><span class="tag g">Recommended · 24/7</span></div>
+        <h4>HealthConnect</h4><p>Book or cancel visits, refill prescriptions, send health forms and get your records. Sign in with your Andrew ID.</p></div>
+        <a class="btn dark" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener" style="align-self:flex-start">Open HealthConnect ↗</a></div>
+      <div class="opt"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-talk.svg" alt="" class=""></span><span class="tag">Same number, day or night</span></div>
+        <h4>Call</h4><p>Open hours: book or ask a nurse (press 2). After hours: the same number reaches an advice nurse. No booking.</p></div>
+        <a class="btn line" href="tel:4122682157" style="align-self:flex-start">Call 412-268-2157 · press 2</a></div>
+      <div class="opt"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-visit.svg" alt="" class=""></span><span class="tag">Limited same-day</span></div>
+        <h4>Walk in</h4><p>Ask for a same-day slot at the front desk. You may wait.</p></div>
+        <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener" style="align-self:flex-start">Directions ↗</a></div>
+    </div>
+  </div>
+</div>
+<div class="helplist row"><div><span class="tx"><b>Getting worse?</b><a class="r" href="#/emergency">Emergency or urgent<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div></div>
+</section><section class="pp flowpanel" data-panel="sick/visit" data-tab="sick" hidden>
+<div class="headblk"><h2 class="h32">Get seen at UHS</h2></div>
+<div class="stepbox">
+  <div class="steps"><a class="step" href="#/sick"><span class="n">1</span>Book a visit</a><a class="step cur" href="#/sick/visit"><span class="n">2</span>Visit UHS</a><a class="step" href="#/sick/after"><span class="n">3</span>After your visit</a></div>
+  <div class="tabbody r"><div class="visit">
+    <div class="l"><h3>Your visit at UHS</h3>
+      <div class="vi"><span class="n">1</span><div><b>Arrive</b><span>100 Tech Street, Highmark Center. Arrive a few minutes early.</span></div></div>
+      <div class="vi"><span class="n">2</span><div><b>Check in</b></div></div>
+      <div class="vi"><span class="n">3</span><div><b>Meet your provider</b><span>Talk about your concerns and get care.</span></div></div>
+      <div class="vi"><span class="n">4</span><div><b>Check out</b><span>Ask whether you need follow-up care.</span></div></div>
+      <div style="padding-top:6px"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div>
+    <div class="aside"><small>Bring</small><b>Student ID + insurance card</b><span>If UHS asks at check-in.</span></div>
+  </div></div>
+</div>
+<div class="helplist"><div><span class="tx"><b>Running late or can’t make it?</b><a class="" href="https://healthservices.andrew.cmu.edu/" target=_blank rel=noopener>Manage appointment<span class="dsk"> ↗</span></a></span><i class="ar" aria-hidden="true">↗</i></div><div><span class="tx"><b>Feeling worse while you wait?</b><a class="r" href="#/emergency">Emergency or urgent<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div></div>
+<div class="stepnav"><a href="#/sick">← Book a visit</a><a class="btn line" href="#/sick/after">Next: After your visit →</a></div>
+</section><section class="pp flowpanel" data-panel="emergency" data-tab="emergency" hidden>
+<div class="headblk"><h2 class="h32">Get help right now</h2><p class="lead">When in doubt, call. Calling is never the wrong choice.</p></div>
+<div class="callnow">
+  <div><span class="k">On campus</span><span class="big">CMU Police</span><span class="d" style="margin-bottom:0">They send emergency medical help, 24/7.</span><span style="height:14px"></span>
+    <a class="btn rwhite" href="tel:4122682323">Call 412-268-2323</a></div>
+  <div><span class="k">Off campus</span><span class="big">911</span><span class="d" style="margin-bottom:0">Can’t breathe, won’t wake up, or badly hurt.</span><span style="height:14px"></span>
+    <a class="btn rwhite" href="tel:911">Call 911</a></div>
+</div>
+<div class="helplist">
+  <div><span class="tx"><b>Can get to the ER safely?</b><a class="r" href="#/find-care/er">Nearest ERs<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>Not sure how serious?</b><a href="tel:4122682157">Talk to a nurse · 412-268-2157<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>Can it wait?</b><a href="#/sick">Book a visit at UHS<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+</div>
+</section><section class="pp flowpanel" data-panel="offcampus" data-tab="offcampus" hidden>
+<div class="headblk"><h2 class="h32">Get care outside UHS</h2><p class="lead">You don’t need a referral to see an in-network provider. If UHS gave you one, it tells you what care to look for.</p></div>
+<div class="selector"><div class="row"><b>Which insurance do you use?</b>
+<div class="seg" data-seg="plan"><button class="on" data-plan="ship">CMU SHIP (Highmark)</button><button data-plan="other">Another plan<span class="dsk"> (e.g., family plan)</span></button></div></div>
+<small>Changes the costs and clinics we show. Not saved.</small></div>
+<div class="stepbox">
+  <div class="steps"><a class="step cur" href="#/offcampus"><span class="n">1</span>Got a referral?</a><a class="step" href="#/offcampus/find"><span class="n">2</span>Find a provider</a><a class="step" href="#/offcampus/book"><span class="n">3</span>Book</a><a class="step" href="#/offcampus/visit"><span class="n">4</span>Visit</a><a class="step" href="#/offcampus/bills"><span class="n">5</span>Bills &amp; EOB</a></div>
+  <div class="tabbody"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+    <h3 class="h26">Find your referral in HealthConnect</h3>
+    <p style="font-size:15px;color:var(--text2)">Check your messages. It names the service you need, like physical therapy.</p>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:6px">
+      <a class="btn dark" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener">Open HealthConnect ↗</a>
+      <a class="link dim" href="#/offcampus/find">No referral? Skip to step 2: Find a provider →</a></div>
+  </div></div>
+</div>
+<div class="helplist"><div><span class="tx"><b>Can’t find your referral?</b><a class="" href="tel:4122682157">Call 412-268-2157, option 2<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div><div><span class="tx"><b>Not sure what it means?</b><a class="" href="https://healthservices.andrew.cmu.edu/" target=_blank rel=noopener>Message in HealthConnect<span class="dsk"> ↗</span></a></span><i class="ar" aria-hidden="true">↗</i></div><div><span class="tx"><b>Getting worse while you wait?</b><a class="r" href="#/emergency">Emergency or urgent<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div></div>
+</section><section class="pp flowpanel" data-panel="bill" data-tab="bill" hidden>
+<div class="headblk"><h2 class="h32">Sort out a bill or insurance question</h2><p class="lead">UHS has a student insurance team. You don’t have to figure it out alone.</p></div>
+<div class="bigcta">
+  <div class="m"><h3>Call <a class="tl" href="tel:4122682157">412-268-2157</a>, option 3</h3><p>Or send a secure message in HealthConnect.</p>
+    <a class="btn white" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener">Message in HealthConnect ↗</a></div>
+  <aside><small>Insurance office walk-in hours</small><span class="t">Tue 9–11 am<br>Thu 1:30–4:30 pm</span><em>At UHS. No appointment needed.</em></aside>
+</div>
+<div class="helplist">
+  <div><span class="tx"><b>Letter that looks like a bill?</b><a href="#/insurance?field=eob">How to read an EOB<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>Got an actual bill?</b><a href="tel:4122682157">Get help with a bill<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>Not sure what your plan covers?</b><a href="#/insurance">Understand your insurance<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+</div>
+</section><section class="pp flowpanel" data-panel="stressed" data-tab="stressed" hidden>
+<div class="safety"><span class="i"><img src="assets/icon-emergency-sm.svg" alt="" width="26.7" height="26.7" class=""></span><div><p><b>In danger right now? Call <a class="tl" href="tel:911">911</a> or CMU Police at <a class="tl" href="tel:4122682323">412-268-2323</a>.</b>Thinking about suicide, or worried about someone? Call or text <a class="tl" href="tel:988">988</a>, any time.</p></div></div>
+<div class="headblk" style="gap:6px"><h2 class="h32">CaPS can help with this</h2><p class="lead">Counseling is handled by CaPS, a separate CMU office. We’ll send you to their site.</p></div>
+<div class="bigcta">
+  <div class="m"><h3>Go to CaPS</h3><p>Appointments, walk-in options and support resources on cmu.edu/counseling.</p>
+    <a class="btn white" href="https://www.cmu.edu/counseling/" target="_blank" rel="noopener">Go to CaPS ↗</a></div>
+  <aside><small>Need someone now?</small><a class="t s tl" href="tel:4122682922">412-268-2922</a><em>CaPS answers 24/7.</em></aside>
+</div>
+<div class="helplist">
+  <div><span class="tx"><b>Talk now, from anywhere</b><span class="t2">TimelyCare TalkNow: on-demand support, 24/7, at no cost.</span><a href="https://timelycare.com/cmu" target="_blank" rel="noopener">timelycare.com/cmu<span class="dsk"> ↗</span></a></span><i class="ar" aria-hidden="true">↗</i></div>
+  <div><span class="tx"><b>Worried about a friend?</b><span class="t2">CaPS has guidance on how to help someone else.</span><a href="https://www.cmu.edu/counseling/" target="_blank" rel="noopener">CaPS: helping a friend<span class="dsk"> ↗</span></a></span><i class="ar" aria-hidden="true">↗</i></div>
+</div>
+</section><section class="pp flowpanel" data-panel="sick/after" data-tab="sick" hidden>
+<div class="headblk"><h2 class="h32">Get seen at UHS</h2></div>
+<div class="stepbox">
+  <div class="steps"><a class="step" href="#/sick"><span class="n">1</span>Book a visit</a><a class="step" href="#/sick/visit"><span class="n">2</span>Visit UHS</a><a class="step cur" href="#/sick/after"><span class="n">3</span>After your visit</a></div>
+  <div class="tabbody" style="border-top-right-radius:16px"><div style="display:flex;gap:40px;align-items:flex-start" class="split">
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;align-items:flex-start"><h3 class="h26">Check HealthConnect for what comes next</h3>
+      <div style="padding-top:6px"><a class="btn dark" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener">Open HealthConnect ↗</a></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px"><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">1</span><span style="font-size:16px">Test results and messages from your provider</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">2</span><span style="font-size:16px">Any follow-up visit you were asked to book</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">3</span><span style="font-size:16px">Statements and after-visit summaries</span></div></div>
+  </div></div>
+</div>
+<div class="helplist">
+  <div><span class="tx"><b>Referred outside UHS?</b><a href="#/offcampus">Care outside UHS<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>Got a bill or EOB?</b><a href="#/bill">Bill or insurance help<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+</div>
+<div class="stepnav"><a href="#/sick/visit">← Visit UHS</a></div>
+</section><section class="pp flowpanel" data-panel="offcampus/find" data-tab="offcampus" hidden>
+<div class="headblk"><h2 class="h32">Get care outside UHS</h2></div><div class="selector"><div class="row"><b>Which insurance do you use?</b>
+<div class="seg" data-seg="plan"><button class="on" data-plan="ship">CMU SHIP (Highmark)</button><button data-plan="other">Another plan<span class="dsk"> (e.g., family plan)</span></button></div></div>
+<small>Changes the costs and clinics we show. Not saved.</small></div>
+<div class="stepbox">
+  <div class="steps"><a class="step" href="#/offcampus"><span class="n">1</span>Got a referral?</a><a class="step cur" href="#/offcampus/find"><span class="n">2</span>Find a provider</a><a class="step" href="#/offcampus/book"><span class="n">3</span>Book</a><a class="step" href="#/offcampus/visit"><span class="n">4</span>Visit</a><a class="step" href="#/offcampus/bills"><span class="n">5</span>Bills &amp; EOB</a></div>
+  <div class="tabbody r"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+    <h3 class="h26">Find a provider your plan covers</h3>
+    <p style="font-size:15px;color:var(--text2)">Search by the care you need, or the service named on your referral.</p>
+    <div style="padding-top:6px"><a class="btn dark" href="#/find-care" data-plan-link>Open Find Care →</a></div>
+  </div></div>
+</div>
+<div class="helplist">
+  <div><span class="tx"><b>Can’t find one taking new patients?</b><a href="tel:4122682157">Call 412-268-2157, option 2<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>Using a different plan?</b><a href="#/offcampus" data-scroll-selector>Change insurance ↑<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">↑</i></div>
+</div>
+<div class="stepnav"><a href="#/offcampus">← Got a referral?</a><a class="btn line" href="#/offcampus/book">Next: Book →</a></div>
+</section><section class="pp flowpanel" data-panel="offcampus/book" data-tab="offcampus" hidden>
+<div class="headblk"><h2 class="h32">Get care outside UHS</h2></div><div class="selector"><div class="row"><b>Which insurance do you use?</b>
+<div class="seg" data-seg="plan"><button class="on" data-plan="ship">CMU SHIP (Highmark)</button><button data-plan="other">Another plan<span class="dsk"> (e.g., family plan)</span></button></div></div>
+<small>Changes the costs and clinics we show. Not saved.</small></div>
+<div class="stepbox">
+  <div class="steps"><a class="step" href="#/offcampus"><span class="n">1</span>Got a referral?</a><a class="step" href="#/offcampus/find"><span class="n">2</span>Find a provider</a><a class="step cur" href="#/offcampus/book"><span class="n">3</span>Book</a><a class="step" href="#/offcampus/visit"><span class="n">4</span>Visit</a><a class="step" href="#/offcampus/bills"><span class="n">5</span>Bills &amp; EOB</a></div>
+  <div class="tabbody r"><h3 class="h26 mb12">Choose how to book</h3>
+    <p style="font-size:14px;color:var(--text2);margin-bottom:24px">You book with the clinic directly. UHS does not book outside appointments for you.</p>
+    <div class="opts">
+      <div class="opt" style="min-height:266px"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-talk.svg" alt="" class=""></span><span class="tag">Most clinics</span></div>
+        <h4>Call to book</h4><p>Call the clinic you picked in step 2.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><div style="display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border:1.5px solid var(--navy);border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none">1</span><span style="font-size:15px">If you have one, say you have a referral from CMU UHS</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border:1.5px solid var(--navy);border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none">2</span><span style="font-size:15px">Have your insurance card ready</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border:1.5px solid var(--navy);border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none">3</span><span style="font-size:15px">Ask what you may pay at the visit</span></div></div></div>
+        <a class="btn dark" href="#/find-care" style="align-self:flex-start">Find the clinic’s number →</a></div>
+      <div class="opt" style="min-height:266px"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-visit.svg" alt="" class=""></span><span class="tag">Some clinics</span></div>
+        <h4>Walk in</h4><p>Some clinics, like urgent care, take walk-ins. Specialists usually need an appointment. Call first to check.</p></div>
+        <a class="btn line" href="#/find-care" style="align-self:flex-start">Urgent care near campus →</a></div>
+    </div>
+  </div>
+</div>
+<div class="helplist">
+  <div><span class="tx"><b>They don’t take your insurance?</b><a href="#/offcampus/find">← Find another provider<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>First date too far away?</b><a href="#/offcampus/find">← Find another provider<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+</div>
+<div class="stepnav"><a href="#/offcampus/find">← Find a provider</a><a class="btn line" href="#/offcampus/visit">Next: Visit →</a></div>
+</section><section class="pp flowpanel" data-panel="offcampus/visit" data-tab="offcampus" hidden>
+<div class="headblk"><h2 class="h32">Get care outside UHS</h2></div><div class="selector"><div class="row"><b>Which insurance do you use?</b>
+<div class="seg" data-seg="plan"><button class="on" data-plan="ship">CMU SHIP (Highmark)</button><button data-plan="other">Another plan<span class="dsk"> (e.g., family plan)</span></button></div></div>
+<small>Changes the costs and clinics we show. Not saved.</small></div>
+<div class="stepbox">
+  <div class="steps"><a class="step" href="#/offcampus"><span class="n">1</span>Got a referral?</a><a class="step" href="#/offcampus/find"><span class="n">2</span>Find a provider</a><a class="step" href="#/offcampus/book"><span class="n">3</span>Book</a><a class="step cur" href="#/offcampus/visit"><span class="n">4</span>Visit</a><a class="step" href="#/offcampus/bills"><span class="n">5</span>Bills &amp; EOB</a></div>
+  <div class="tabbody" style="border-top-right-radius:16px"><div style="display:flex;gap:40px;align-items:flex-start" class="split">
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 class="h26">What to bring</h3>
+      <div style="padding-top:6px"><a class="btn dark" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener">Find my referral ↗</a></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px"><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">1</span><span style="font-size:16px">Your insurance card</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">2</span><span style="font-size:16px">Your referral from UHS</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">3</span><span style="font-size:16px">A photo ID</span></div></div>
+  </div></div>
+</div>
+<div class="helplist">
+  <div><span class="tx"><b>Not sure how to read your card?</b><a href="#/insurance">Understand your insurance card<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+  <div><span class="tx"><b>Getting worse before your visit?</b><a class="r" href="#/emergency">Emergency or urgent<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div>
+</div>
+<div class="stepnav"><a href="#/offcampus/book">← Book</a><a class="btn line" href="#/offcampus/bills">Next: Bills &amp; EOB →</a></div>
+</section><section class="pp flowpanel" data-panel="offcampus/bills" data-tab="offcampus" hidden>
+<div class="headblk"><h2 class="h32">Get care outside UHS</h2></div><div class="selector"><div class="row"><b>Which insurance do you use?</b>
+<div class="seg" data-seg="plan"><button class="on" data-plan="ship">CMU SHIP (Highmark)</button><button data-plan="other">Another plan<span class="dsk"> (e.g., family plan)</span></button></div></div>
+<small>Changes the costs and clinics we show. Not saved.</small></div>
+<div class="stepbox">
+  <div class="steps"><a class="step" href="#/offcampus"><span class="n">1</span>Got a referral?</a><a class="step" href="#/offcampus/find"><span class="n">2</span>Find a provider</a><a class="step" href="#/offcampus/book"><span class="n">3</span>Book</a><a class="step" href="#/offcampus/visit"><span class="n">4</span>Visit</a><a class="step cur" href="#/offcampus/bills"><span class="n">5</span>Bills &amp; EOB</a></div>
+  <div class="tabbody" style="border-top-right-radius:16px"><div style="display:flex;gap:40px;align-items:flex-start" class="split">
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 class="h26">An EOB is not a bill</h3><p style="font-size:15px;color:var(--text2)">Your insurer may send an Explanation of Benefits (EOB) after your visit. It shows what was covered. The provider’s bill may come separately.</p>
+      <div style="padding-top:6px"><a class="btn dark" href="#/insurance?field=eob">How to read an EOB →</a></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px"><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">1</span><span style="font-size:16px">Wait for the EOB before you pay</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">2</span><span style="font-size:16px">Compare the bill with the EOB</span></div><div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:28px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none">3</span><span style="font-size:16px">If they don’t match, ask the UHS insurance team</span></div></div>
+  </div></div>
+</div>
+<div class="helplist">
+  <div><b>Bill doesn’t match your EOB?</b><a href="tel:4122682157">Call 412-268-2157, option 3 →</a></div>
+  <div><b>Where do I find my EOB?</b><a href="https://www.highmark.com" target="_blank" rel="noopener">Open Highmark ↗</a></div>
+</div>
+<div class="stepnav"><a href="#/offcampus/visit">← Visit</a></div>
+</section>
+
+<section class="sec-before">
+  <h2>Before you need care</h2>
+  <div class="cols">
+    <div>
+      <div class="trow"><h3>New to US health insurance?</h3><a class="btn dark dsk" href="#/insurance">Insurance guide →</a></div>
+      <p class="desc">Three things decide what you pay.<br>Learn them once, before you’re sick.</p>
+      <div class="lks">
+        <a class="lk" href="#/insurance?field=1"><span class="tx"><b>Your card</b><span>What each line on it means</span></span><i>→</i></a>
+        <a class="lk" href="#/insurance?field=4"><span class="tx"><b>Copay</b><span>The fixed amount you pay per visit</span></span><i>→</i></a>
+        <a class="lk" href="#/bill"><span class="tx"><b>EOB</b><span>A summary from Highmark, not a bill</span></span><i>→</i></a>
+      </div>
+      <a class="btn dark m-only" href="#/insurance">Insurance guide →</a>
+    </div>
+    <div>
+      <div class="trow"><h3>Hours &amp; location</h3><a class="btn dark dsk" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div>
+      <p class="desc">100 Tech Street, 3rd floor<span class="dsk"> · </span><br class="mob-br">Highmark Center</p>
+      <div class="now" id="now-box"><div><small>Right now</small><b id="now-when">·</b></div>
+        <div class="st"><span class="dot"></span><div><b id="now-state">Open</b><small id="now-detail"></small></div></div></div>
+      <button type="button" class="rowtoggle hrs-toggle" aria-expanded="false" aria-controls="hrs"><span>All opening hours</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1b2a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L7 7l5.5-5.5"/></svg></button>
+      <div class="hrs" id="hrs">
+        <div data-days="1,2,3"><b>Mon – Wed</b><span>8:30 am – 7 pm</span></div>
+        <div data-days="4"><b>Thursday</b><span>10 am – 7 pm</span></div>
+        <div data-days="5"><b>Friday</b><span>8:30 am – 7 pm</span></div>
+        <div data-days="6"><b>Saturday</b><span>10 am – 2 pm</span></div>
+        <div data-days="0"><b>Sunday</b><span class="cl">Closed</span></div>
+      </div>
+      <a class="u closedcall" href="tel:4122682157">Closed? Call <span class="tn">412-268-2157</span></a>
+      <a class="btn dark m-only" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a>
+    </div>
+  </div>
+  <div class="else">
+    <div class="eh"><h3>What else UHS offers</h3><p>Care and support beyond a sick visit.</p></div>
+    <div class="elist" id="elist">
+      <a class="erow" href="#/services?svc=sexual-health"><span class="tx"><b>Sexual health</b><span>Birth control, emergency options, pregnancy consults</span></span><i>→</i></a>
+      <a class="erow" href="#/services?svc=allergy-injections"><span class="tx"><b>Allergy injections</b><span>Get your allergy shots at UHS</span></span><i>→</i></a>
+      <a class="erow" href="#/services?svc=virtual-visit"><span class="tx"><b>Virtual visits</b><span>Some appointments happen by video</span></span><i>→</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div><h3>Come by even<br class="dsk"> when you’re fine<span class="dsk">.</span></h3><a class="link" href="#/services">All UHS services →</a></div>
+  <div class="items">
+    <div class="item"><span class="ic"><img src="assets/icon-flu.svg" alt="" class=""></span><div><b>Flu shot</b><span>Now available! Book in HealthConnect</span></div></div>
+    <div class="item"><span class="ic"><img src="assets/icon-sleep.svg" alt="" class=""></span><div><b>Sleep &amp; stress check</b><span>Ask for it at any UHS visit</span></div></div>
+    <div class="item"><span class="ic"><img src="assets/icon-test.svg" alt="" class=""></span><div><b>Wellness To Go</b><span>OTC meds, flu &amp; COVID tests, condoms. UC, Tepper, Highmark</span></div></div>
+  </div>
+</section>
+</section>
+
+<section class="page" data-page="find-care" hidden>
+<div class="crumb"><a href="#/">Home</a> › Find Care<span id="crumb-er"> › Emergency room</span></div>
+<div class="pb" style="gap:18px">
+  <div class="headblk"><h1>Find care outside UHS</h1><p class="lead">Clinics and hospitals near campus, by type of care.</p></div>
+  <div class="selector"><div class="row"><b>Which insurance do you use?</b><div class="seg" data-seg="plan"><button class="on" data-plan="ship">CMU SHIP (Highmark)</button><button data-plan="other">Another plan<span class="dsk"> (e.g., family plan)</span></button></div></div><small>Changes the costs and clinics we show. Not saved.</small></div>
+  <form class="searchrow" id="fc-search"><img src="assets/icon-search.svg" alt="" width="20" height="20" class=""><input id="fc-q" type="search" placeholder="Service or provider (e.g., physical therapy)" aria-label="Service or provider"><span class="dv"></span><span class="near">Near: CMU campus <small>▾</small></span><button class="sbtn" type="submit">Search</button></form>
+  <div class="mfc">
+    <div class="mfc-row">
+      <button class="mfc-near" type="button"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1b2a49" stroke-width="1.8" aria-hidden="true"><path d="M9 16s5-4.6 5-8.5A5 5 0 0 0 4 7.5C4 11.4 9 16 9 16z"/><circle cx="9" cy="7.5" r="1.8"/></svg><span class="nt"><small>Near</small><b>CMU campus</b></span><u class="chg">Change</u></button>
+      <div class="mfc-tw"><span class="mfc-lbl">Type of care</span><button class="mfc-type" type="button" id="m-typebtn"><span id="m-typelabel">All types</span><em class="cnt">9 types</em><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1b2a49" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></button></div></div>
+    <div class="mfc-seg"><button class="on" data-view="list" type="button"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>List</button><button data-view="map" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.5l4-1.5 5 1.5 4-1.5v10l-4 1.5-5-1.5-4 1.5z"/></svg>Map</button></div>
+  </div>
+  <div class="toc"><b>Type of care</b><div class="chips" id="fc-chips"><button class="chip" data-type="all">All types</button><button class="chip" data-type="er">Emergency room (ER)</button><button class="chip" data-type="urgent">Urgent care</button><button class="chip" data-type="primary">Primary care</button><button class="chip" data-type="obgyn">OB/GYN (women’s health)</button><button class="chip" data-type="derm">Dermatology</button><button class="chip" data-type="pt">Physical therapy</button><button class="chip" data-type="lab">Lab &amp; imaging</button><button class="chip" data-type="pharmacy">Pharmacy</button><button class="chip" data-dental data-type="dental" hidden>Dental</button><button class="chip" data-more aria-expanded="false">More filters ▾</button></div></div>
+  <div class="strip911" id="strip911" hidden><div><b>Someone can’t breathe, won’t wake up, or is badly hurt? Call 911 now.</b><span>Get a ride to the ER. Don’t drive yourself.</span></div><a class="btn" style="background:#fff;border-color:#fff" href="tel:911">Call 911</a></div>
+  <div class="rm">
+    <div class="results">
+      <div class="rhead"><b id="rcount">7 places near campus</b><span id="rsrc">From UHS Local Resources</span></div>
+      <div id="rows"><div class="place" data-types="urgent"><b class="pin">1</b><div class="tx"><h4>UPMC Urgent Care–Shadyside</h4><div class="meta">Urgent care</div><p>Needs care today, not an emergency.</p></div>
+<div class="acts"><a class="btn line sm" href="https://www.google.com/search?q=UPMC+Urgent+Care%E2%80%93Shadyside+Pittsburgh+PA" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=UPMC+Urgent+Care%E2%80%93Shadyside+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div><div class="place" data-types="urgent"><b class="pin">2</b><div class="tx"><h4>MedExpress</h4><div class="meta">Urgent care</div><p>Urgent care for minor illness and injury.</p></div>
+<div class="acts"><a class="btn line sm" href="https://www.google.com/search?q=MedExpress+Pittsburgh+PA" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=MedExpress+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div><div class="place" data-types="pharmacy"><b class="pin">3</b><div class="tx"><h4>CVS MinuteClinic</h4><div class="meta">Vaccines · pharmacy<span class="sep">·</span><span class="innet">In-network for CMU SHIP</span></div><p>Walk-in flu, varicella, meningitis and MMR vaccines.</p></div>
+<div class="acts"><a class="btn line sm" href="https://www.google.com/search?q=CVS+MinuteClinic+Pittsburgh+PA" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=CVS+MinuteClinic+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div><div class="place" data-types="pharmacy"><b class="pin">4</b><div class="tx"><h4>Giant Eagle Market District Pharmacy</h4><div class="meta">Vaccines · pharmacy<span class="sep">·</span><span class="innet">In-network for CMU SHIP</span></div><p>Walk-in flu, varicella, meningitis and MMR vaccines.</p></div>
+<div class="acts"><a class="btn line sm" href="https://www.google.com/search?q=Giant+Eagle+Market+District+Pharmacy+Pittsburgh+PA" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=Giant+Eagle+Market+District+Pharmacy+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div><div class="place" data-types="primary"><b class="pin">5</b><div class="tx"><h4>Shadyside Family Practice</h4><div class="meta">Primary care</div><p>Ongoing primary care off campus.</p></div>
+<div class="acts"><a class="btn line sm" href="https://www.google.com/search?q=Shadyside+Family+Practice+Pittsburgh+PA" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=Shadyside+Family+Practice+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div><div class="place" data-types="derm"><b class="pin">6</b><div class="tx"><h4>UPMC Department of Dermatology</h4><div class="meta">Dermatology</div><p>Skin conditions and screenings.</p></div>
+<div class="acts"><a class="btn line sm" href="https://www.google.com/search?q=UPMC+Department+of+Dermatology+Pittsburgh+PA" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=UPMC+Department+of+Dermatology+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div><div class="place" data-types="pt"><b class="pin">7</b><div class="tx"><h4>Pivot Physical Therapy</h4><div class="meta">Physical therapy</div><p>Rehab after an injury or surgery.</p></div>
+<div class="acts"><a class="btn line sm" href="https://www.google.com/search?q=Pivot+Physical+Therapy+Pittsburgh+PA" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=Pivot+Physical+Therapy+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div></div><div class="place er" data-types="er"><b class="pin" style="background:var(--red)">1</b><div class="tx"><h4>UPMC Presbyterian</h4><div class="meta"><b>0.2 mi</b><span class="sep">·</span><span>Trauma center (serious injury)</span></div><p>200 Lothrop Street, Pittsburgh, PA 15213</p></div>
+<div class="acts"><a class="btn dark sm" href="https://www.google.com/maps/search/?api=1&amp;query=UPMC+Presbyterian+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a><a class="btn line sm" href="tel:412-647-2345">Call (412) 647-2345</a></div></div><div class="place er" data-types="er"><b class="pin" style="background:var(--red)">2</b><div class="tx"><h4>UPMC Magee-Womens Hospital</h4><div class="meta"><b>0.4 mi</b></div><p>300 Halket Street, Pittsburgh, PA 15213</p></div>
+<div class="acts"><a class="btn dark sm" href="https://www.google.com/maps/search/?api=1&amp;query=UPMC+Magee-Womens+Hospital+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a><a class="btn line sm" href="tel:412-641-1000">Call (412) 641-1000</a></div></div><div class="place er" data-types="er"><b class="pin" style="background:var(--red)">3</b><div class="tx"><h4>West Penn Hospital</h4><div class="meta"><b>1.4 mi</b></div><p>4800 Friendship Avenue, Pittsburgh, PA 15224</p></div>
+<div class="acts"><a class="btn dark sm" href="https://www.google.com/maps/search/?api=1&amp;query=West+Penn+Hospital+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a><a class="btn line sm" href="tel:412-578-5000">Call (412) 578-5000</a></div></div><div class="place er" data-types="er"><b class="pin" style="background:var(--red)">4</b><div class="tx"><h4>UPMC Mercy</h4><div class="meta"><b>1.6 mi</b><span class="sep">·</span><span>Trauma center (serious injury)</span></div><p>1400 Locust Street, Pittsburgh, PA 15219</p></div>
+<div class="acts"><a class="btn dark sm" href="https://www.google.com/maps/search/?api=1&amp;query=UPMC+Mercy+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a><a class="btn line sm" href="tel:412-232-8111">Call (412) 232-8111</a></div></div><div class="place er" data-types="er"><b class="pin" style="background:var(--red)">5</b><div class="tx"><h4>Allegheny General Hospital</h4><div class="meta"><b>2.7 mi</b><span class="sep">·</span><span>Trauma center (serious injury)</span></div><p>320 East North Avenue, Pittsburgh, PA 15212</p></div>
+<div class="acts"><a class="btn dark sm" href="https://www.google.com/maps/search/?api=1&amp;query=Allegheny+General+Hospital+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a><a class="btn line sm" href="tel:412-359-3131">Call (412) 359-3131</a></div></div></div>
+      <p class="more" id="er-more" hidden><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=emergency+room+near+Carnegie+Mellon+University" target="_blank" rel="noopener">Show more emergency rooms nearby ↗</a></p>
+      <p class="note" id="r-note">Check with Highmark that a location accepts your plan before you go.</p>
+      <p class="note" id="r-er-note" hidden>Using other insurance? In an emergency, US law limits what you pay at any ER to your plan’s in-network cost.</p>
+      <p class="note" id="r-other-note" hidden>Showing clinics near campus. Network status depends on your plan, so call the clinic and your insurer before you go.</p>
+    </div>
+    <div class="fmap" id="map-all" style="height:600px"><i style="left:-1.5px;top:178.5px;width:440px;height:14px"></i><i style="left:-1.5px;top:398.5px;width:440px;height:10px"></i><i style="left:138.5px;top:-1.5px;width:12px;height:600px"></i><i style="left:308.5px;top:-1.5px;width:10px;height:600px"></i><i style="left:-1.5px;top:518.5px;width:440px;height:8px"></i><b class="mp" style="left:94.5px;top:148.5px">1</b><b class="mp" style="left:258.5px;top:118.5px">2</b><b class="mp" style="left:198.5px;top:248.5px">3</b><b class="mp" style="left:348.5px;top:298.5px">4</b><b class="mp" style="left:88.5px;top:328.5px">5</b><b class="mp" style="left:228.5px;top:438.5px">6</b><b class="mp" style="left:368.5px;top:518.5px">7</b><span class="you"><s></s>CMU campus</span></div><div class="fmap er" id="map-er" style="height:520px"><i style="left:-1.5px;top:178.5px;width:440px;height:14px"></i><i style="left:-1.5px;top:398.5px;width:440px;height:10px"></i><i style="left:138.5px;top:-1.5px;width:12px;height:600px"></i><i style="left:308.5px;top:-1.5px;width:10px;height:600px"></i><i style="left:-1.5px;top:518.5px;width:440px;height:8px"></i><b class="mp" style="left:94.5px;top:148.5px">1</b><b class="mp" style="left:258.5px;top:118.5px">2</b><b class="mp" style="left:198.5px;top:248.5px">3</b><b class="mp" style="left:348.5px;top:298.5px">4</b><b class="mp" style="left:88.5px;top:328.5px">5</b><a class="map911" href="tel:911">Can’t get there safely? Call 911</a><span class="you"><s></s>CMU campus</span></div>
+  </div>
+  <div class="mcard" id="mcard" hidden><i class="grab"></i><div class="mc-t"><b class="pin">1</b><h4 id="mc-name"></h4></div><div class="meta" id="mc-meta"></div><p id="mc-desc"></p>
+    <div class="acts"><a class="btn line sm" id="mc-site" target="_blank" rel="noopener">Clinic site ↗</a><a class="btn line sm" id="mc-dir" target="_blank" rel="noopener">Directions ↗</a></div>
+    <div class="mc-nav"><button type="button" id="mc-prev" class="btn line sm">‹ Prev</button><span id="mc-count"></span><button type="button" id="mc-next" class="btn line sm">Next ›</button></div></div>
+  <div class="sheet-bg" id="sheet" hidden><div class="sheet" role="dialog" aria-label="Type of care"><i class="grab"></i><div class="sh-h"><h3>Type of care</h3><button type="button" id="sheet-x" aria-label="Close">✕</button></div>
+    <div class="sh-l" id="sheet-list"></div><button type="button" class="btn dark sh-go" id="sheet-go">Show 7 places</button></div></div>
+  <div class="helplist" id="fc-help"><div><span class="tx"><b>Questions about coverage?</b><a href="tel:4122682157">UHS insurance team: 412-268-2157, option 3<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div></div>
+  <div class="helplist" id="fc-help-er" hidden><div><span class="tx"><b>Not sure it needs the ER?</b><a href="tel:4122682157">412-268-2157<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div><div><span class="tx"><b>Worried about the cost?</b><a href="#/insurance">Understand your insurance<span class="dsk"> →</span></a></span><i class="ar" aria-hidden="true">→</i></div></div>
 </div></section>
+<section class="page" data-page="services" hidden>
+<div class="crumb"><a href="#/">Home</a> › Services</div>
+<div class="pb" style="gap:28px">
+  <div class="headblk"><h1>Appointments &amp; services</h1><p class="lead">Book, change, or get ready for a visit. Most visits are by appointment.</p></div>
+  <a class="hl" href="#/"><span class="tx"><b>Not sure what kind of care you need?</b><span>Start from your situation on Home<span class="dsk"> →</span></span></span><i aria-hidden="true">→</i></a>
+  <div class="stepbox"><div class="tabbody r sb20"><h3>Choose how to book</h3>
+    <div class="opts">
+      <div class="opt"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-book.svg" alt="" class=""></span><span class="tag g">Recommended · 24/7</span></div><h4>HealthConnect</h4><p>Book or cancel visits, refill prescriptions, send health forms and get your records. Sign in with your Andrew ID.</p></div><a class="btn dark" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener" style="align-self:flex-start">Open HealthConnect ↗</a></div>
+      <div class="opt"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-talk.svg" alt="" class=""></span><span class="tag">Same number, day or night</span></div><h4>Call</h4><p>Open hours: book or ask a nurse (press 2). After hours: the same number reaches an advice nurse. No booking.</p></div><a class="btn line" href="tel:4122682157" style="align-self:flex-start">Call 412-268-2157 · press 2</a></div>
+      <div class="opt"><div><div class="head"><span class="ico32" style="width:32px;height:32px"><img src="assets/icon-visit.svg" alt="" class=""></span><span class="tag">Limited same-day</span></div><h4>Walk in</h4><p>Ask for a same-day slot at the front desk. You may wait.</p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener" style="align-self:flex-start">Directions ↗</a></div>
+    </div></div></div>
+  <div class="note-card"><b>No times left today?</b><p>Call <a class="blue u" href="tel:4122682157">412-268-2157</a>, option 2. A triage nurse checks how you’re doing, then gives advice, an urgent referral, or the next open time.</p></div>
+  <div class="svc-sec" id="svc-sec">
+    <div class="svc-top"><div class="eh"><h2>Services</h2><p>What UHS offers, how to get it, and what it costs.</p></div>
+    <form class="svc-search" id="svc-search" role="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#4a5a78" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.5 12.5L16 16"/></svg><input type="search" id="svc-q" aria-label="Find a service" placeholder="Find a service, e.g. STI test, IUD, flu shot"><button type="submit">Search</button></form></div>
+    <p class="svc-none" id="svc-none" hidden>No service matches that. Try another word, or call <a class="blue u" href="tel:4122682157">412-268-2157</a>, option 2.</p>
+    <div class="sgroups" id="sgroups"></div>
+    <p class="svc-call">Not sure which one you need? Call <a class="blue u" href="tel:4122682157">412-268-2157</a>, option 2.</p>
+  </div>
+  <div class="blk"><h2 class="h22">Before you go</h2>
+    <div class="contact4 c4l">
+      <div><a class="c4a" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener"><span class="tx"><small>Where</small><span>100 Tech St, 3rd floor · Pittsburgh, PA 15213</span><em class="blue u">Directions<span class="dsk"> ↗</span></em></span><i aria-hidden="true">↗</i></a></div>
+      <div><small>Hours (semester)</small><span>Mon–Wed 8:30–7 · Thu 10–7</span><span class="t2" style="font-size:13px;font-weight:400">Fri 8:30–7 · Sat 10–2 · closed 12–12:45</span></div>
+    </div></div>
+  <div class="blk"><h2 class="h22">Change or cancel</h2>
+    <div class="hl hl-t"><span class="tx"><b>Manage your appointment in HealthConnect, or call <a class="blue u" href="tel:4122682157">412-268-2157, option 2</a>.</b><a class="hlk" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener">Open HealthConnect<span class="dsk"> ↗</span></a></span><i aria-hidden="true">↗</i></div></div>
+</div></section>
+<section class="page" data-page="search" hidden>
+<div class="pb sr-pb" style="gap:20px">
+  <form class="srbar" id="sr-form" role="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1b2a49" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input id="sr-q" type="search" aria-label="Search UHS" placeholder="Flu shot, STI test, referral, bill…" autocomplete="off"><button type="button" class="sr-x" id="sr-x" aria-label="Clear search" hidden><svg width="10" height="10" viewBox="0 0 10 10" stroke="#1b2a49" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9"/></svg></button><button type="submit" class="sr-go">Search</button></form>
+  <p class="sr-count" id="sr-count"></p>
+  <div class="sr-body" id="sr-body"></div>
+</div></section>
+<section class="page" data-page="contact" hidden>
+<div class="crumb"><a href="#/">Home</a> › Contact UHS</div>
+<div class="pb" style="gap:28px">
+  <div class="headblk"><h1>Contact UHS</h1><p class="lead">One number for most things. Pick the option that fits.</p></div>
+  <div class="bigcta" style="flex-direction:column;gap:32px;padding:40px">
+    <div class="trow" style="flex-wrap:wrap"><div><div style="font-size:16px;font-weight:500;opacity:.85">Call UHS</div><a class="bignum" href="tel:4122682157">412-268-2157</a></div>
+      <a class="btn" style="background:#fff;color:var(--navy);border-color:#fff;padding:13px 24px;font-size:16px" href="tel:4122682157">Call 412-268-2157</a></div>
+    <div class="c3" style="border-top:1.5px solid rgba(255,255,255,.35);padding-top:24px;display:flex">
+      <div style="flex:1;min-width:0;padding-right:28px"><div style="font-size:20px;font-weight:600">Press 2</div><div style="font-size:16px;opacity:.85;margin-top:6px">Appointments, a nurse, vaccines</div></div>
+      <div style="flex:1;min-width:0;padding:0 28px;border-left:1.5px solid rgba(255,255,255,.35)"><div style="font-size:20px;font-weight:600">Press 3</div><div style="font-size:16px;opacity:.85;margin-top:6px">Health insurance questions</div></div>
+      <div style="flex:1;min-width:0;padding:0 28px;border-left:1.5px solid rgba(255,255,255,.35)"><div style="font-size:20px;font-weight:600">When UHS is closed</div><div style="font-size:16px;opacity:.85;margin-top:6px">Same number. An after-hours advice nurse answers</div></div>
+    </div></div>
+  <div class="blk"><h2 class="h22">Other ways to reach us</h2>
+  <div class="contact4 c4l" style="font-weight:600">
+    <div><small>Visit</small><span>100 Tech St, 3rd floor · Pittsburgh, PA 15213</span><span class="t2 sub">Mon–Wed 8:30–7 · Thu 10–7 · Fri 8:30–7 · Sat 10–2 (semester)</span><a class="blue u sub" href="https://www.google.com/maps/search/?api=1&query=100+Tech+Street+Pittsburgh+PA" target="_blank" rel="noopener">Directions ↗</a></div>
+    <div><small>Message</small><span>Secure message in HealthConnect</span><span class="t2 sub">For non-urgent questions to your care team.</span><a class="blue u sub" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener">Open HealthConnect ↗</a></div>
+    <div><small>Email</small><span>Insurance: <a href="mailto:shinsure@andrew.cmu.edu">shinsure@andrew.cmu.edu</a></span><span class="t2 sub">General questions: <a class="u" href="mailto:health@andrew.cmu.edu">health@andrew.cmu.edu</a></span></div>
+  </div></div>
+  <div class="blk"><h2 class="h22">Not UHS, but close</h2>
+  <div class="contact4 c4l" style="font-weight:600">
+    <div><small>Counseling (CaPS)</small><span><a class="telnum" href="tel:4122682922">412-268-2922</a></span><span class="t2 sub">Answered 24/7. Separate CMU office.</span><a class="blue u sub" href="https://www.cmu.edu/counseling/" target="_blank" rel="noopener">Go to CaPS ↗</a></div>
+    <div><small>Crisis</small><span><a class="telnum" href="tel:988">Call or text 988</a></span><span class="t2 sub">Any time, anywhere in the US.</span></div>
+    <div><small>Campus Police</small><span><a class="telnum" href="tel:4122682323">412-268-2323</a></span><span class="t2 sub">Emergency response on campus, 24/7.</span></div>
+  </div></div>
+</div></section>
+<section class="page" data-page="insurance" hidden>
+<div class="crumb"><a href="#/">Home</a> › Health Insurance</div>
+<div class="pb">
+  <div class="headblk"><h1>Understand your health insurance</h1><p class="lead">What your plan covers, what you might pay, and who to ask.</p></div>
+  <div class="selector"><div class="row"><b>Which insurance do you use?</b><div class="seg" data-seg="plan"><button class="on" data-plan="ship">CMU SHIP (Highmark)</button><button data-plan="other">Another plan</button></div></div><small>Changes the examples below.</small></div>
+  <div class="plan-other" hidden style="border:1.5px dashed var(--border);border-radius:14px;padding:18px 20px;max-width:760px"><b>Using another plan?</b> Your card has the same five areas. The numbers differ, so use your own card to see your copays and limits, or ask the UHS insurance team below.</div>
+  <h2 class="h22" id="xp-title">What does <span class="xp-wrap"><button type="button" class="xp-pill" id="xp-link" aria-haspopup="listbox" aria-expanded="false"><span id="xp-text">Copays</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L7 7l5.5-5.5"/></svg></button><span class="xp-menu" id="xp-menu" role="listbox" hidden></span></span> mean?</h2>
+  <div class="xp">
+    <div class="side">
+      <div class="holder" id="holder"><div class="dash"></div><div class="ccard"></div><div class="notch"></div><div class="slot"></div><button class="zone" data-field="1" style="left:79px;top:133px;width:464px;height:39px" aria-label="Field 1"></button><button class="zone" data-field="2" style="left:79px;top:180px;width:198px;height:64px" aria-label="Field 2"></button><button class="zone" data-field="3" style="left:79px;top:253px;width:198px;height:49px" aria-label="Field 3"></button><button class="zone" data-field="4" style="left:303px;top:180px;width:240px;height:49px" aria-label="Field 4"></button><button class="zone" data-field="5" style="left:303px;top:238px;width:240px;height:100px" aria-label="Field 5"></button><div class="cl" style="left:0;top:0;width:612px;height:446px" id="front"><span class="f" style="left:88px;top:137px;font-size:22px;letter-spacing:-.22px">HIGHMARK</span><span class="f" style="left:380px;top:138px;font-size:20px;font-weight:500;color:#2a3350">PPO Blue</span><span class="f" style="left:87px;top:188px;font-size:11px;letter-spacing:.44px">SAM STUDENT</span><span class="f" style="left:87px;top:203px;font-size:11px;font-weight:500;white-space:pre">ID  YYM•••••••01</span><span class="g" style="left:87px;top:226px;font-size:11px;">Group</span><span class="f" style="left:220px;top:226px;font-size:11px;">•••••504</span><span class="g" style="left:87px;top:258px;font-size:10.5px">BC/BS Plan</span><span class="f" style="left:190px;top:258px;font-size:10.5px">363/865</span><span class="g" style="left:87px;top:271.5px;font-size:10.5px">RxGrp</span><span class="f" style="left:190px;top:271.5px;font-size:10.5px">HMRK001</span><span class="g" style="left:87px;top:285px;font-size:10.5px">RxBIN</span><span class="f" style="left:190px;top:285px;font-size:10.5px">610014</span><span class="g" style="left:311px;top:184px;font-size:10.5px">Network PCP</span><span class="f" style="left:448px;top:184px;font-size:10.5px">$25</span><span class="g" style="left:311px;top:197.5px;font-size:10.5px">Network SP</span><span class="f" style="left:448px;top:197.5px;font-size:10.5px">$25</span><span class="g" style="left:311px;top:211px;font-size:10.5px">Network ER</span><span class="f" style="left:448px;top:211px;font-size:10.5px">$125</span><span class="g" style="left:420px;top:242px;font-size:10px">Network</span><span class="g" style="left:483px;top:242px;font-size:10px">OON</span><span class="g" style="left:311px;top:255px;font-size:10px">Ind Ded</span><span class="f" style="left:420px;top:255px;font-size:10px">N/A</span><span class="f" style="left:483px;top:255px;font-size:10px">$250</span><span class="g" style="left:311px;top:268px;font-size:10px">Fam Ded</span><span class="f" style="left:420px;top:268px;font-size:10px">N/A</span><span class="f" style="left:483px;top:268px;font-size:10px">$500</span><span class="g" style="left:311px;top:281px;font-size:10px">Ind OOP</span><span class="f" style="left:420px;top:281px;font-size:10px">N/A</span><span class="f" style="left:483px;top:281px;font-size:10px">$4000</span><span class="g" style="left:311px;top:294px;font-size:10px">Fam OOP</span><span class="f" style="left:420px;top:294px;font-size:10px">N/A</span><span class="f" style="left:483px;top:294px;font-size:10px">$8000</span><span class="g" style="left:311px;top:307px;font-size:10px">Ind TMoop</span><span class="f" style="left:420px;top:307px;font-size:10px">$5000</span><span class="f" style="left:483px;top:307px;font-size:10px">N/A</span><span class="g" style="left:311px;top:320px;font-size:10px">Fam TMoop</span><span class="f" style="left:420px;top:320px;font-size:10px">$10000</span><span class="f" style="left:483px;top:320px;font-size:10px">N/A</span><span class="f" style="left:313px;top:349px;font-size:10.5px">Pediatric Vision</span><span class="g" style="left:310px;top:370px;font-size:10.5px;font-weight:600">Pediatric Dental</span><span class="f" style="left:524px;top:392px;font-size:13px">℞</span><i style="left:212px;top:147px;width:11px;height:11px;background:#1f6feb;display:block"></i><i style="left:226px;top:147px;width:11px;height:11px;background:#1f6feb;border-radius:0 0 5px 5px;display:block"></i><i style="left:83px;top:388px;width:200px;height:1.2px;background:#2a3350;display:block"></i><i style="left:296px;top:388px;width:244px;height:1.2px;background:#2a3350;display:block"></i><i style="left:87px;top:221px;width:180px;height:1px;background:#2a3350;display:block"></i></div><div id="back" class="cl" hidden style="left:0;top:0;width:612px;height:446px"><span class="f" style="left:88px;top:140px;font-size:16px">Phone numbers on the back of your card</span><span class="g" style="left:88px;top:175px;font-size:13px;line-height:26px">Member services<br>Provider services<br>Behavioral health<br>Pharmacy help</span><span class="g" style="left:300px;top:175px;font-size:13px;line-height:26px">Printed on your card<br>Printed on your card<br>Printed on your card<br>Printed on your card</span></div><button class="hot" data-field="1" style="left:299px;top:120px" aria-label="Field 1">1</button><button class="hot" data-field="2" style="left:247px;top:171px" aria-label="Field 2">2</button><button class="hot" data-field="3" style="left:247px;top:243px" aria-label="Field 3">3</button><button class="hot" data-field="4" style="left:515px;top:171px" aria-label="Field 4">4</button><button class="hot" data-field="5" style="left:515px;top:227px" aria-label="Field 5">5</button></div>
+      <p class="cap">Sample card for learning only. Member details are fictional or masked.</p>
+      <div class="toggle"><div class="seg" id="face"><button class="on" data-face="front">Front</button><button data-face="back">Back: phone numbers</button></div><span>Tap a <span class="dsk">number</span><span class="mob">numbered area</span> on the card</span></div>
+      <div class="flist" id="flist"><button data-field="1"><span class="n">1</span>Plan &amp; network<span class="se" aria-hidden="true">→</span></button><button data-field="2"><span class="n">2</span>Member &amp; group IDs<span class="se" aria-hidden="true">→</span></button><button data-field="3"><span class="n">3</span>Plan &amp; Rx codes<span class="se" aria-hidden="true">→</span></button><button data-field="4"><span class="n">4</span>Copays<span class="se" aria-hidden="true">→</span></button><button data-field="5"><span class="n">5</span>Deductible &amp; limits<span class="se" aria-hidden="true">→</span></button></div>
+    </div>
+    <div class="fpanel" data-fpanel="1" hidden>
+<h3>Plan &amp; network</h3><p class="lead2">Your plan is Highmark PPO Blue. “Network” means the doctors and clinics that agreed on prices with Highmark. Staying in network keeps what you pay lower.</p>
+<div class="ex"><div class="art"><img src="assets/insurance/story-1.png" alt="Three ways to get care. UHS first, then in-network, then out of network."></div>
+<div class="pat"><i>P</i>Three ways to get care. UHS first, then in-network, then out of network.</div>
+<div class="pay"><b>UHS</b><span>Not sure who’s in network? Search by plan on Find Care.</span></div></div>
+
+<a class="link" style="font-size:14px" href="https://www.highmark.com" target="_blank" rel="noopener">See visit costs: My Highmark → Medical coverage ↗</a>
+<div class="pn"><span></span><button data-go="2">2 · Member &amp; group IDs →</button></div></div><div class="fpanel" data-fpanel="2" hidden>
+<h3>Member &amp; group IDs</h3><p class="lead2">Your member ID and group number tell the clinic which plan to bill. Show your card at check-in and Highmark gets the bill, not you.</p>
+<div class="ex"><div class="art"><img src="assets/insurance/story-2.png" alt="Show your card at the desk. Highmark sends the bill."></div>
+<div class="pat"><i>P</i>Show your card at the desk. Highmark sends the bill.</div>
+<div class="pay"><b>$25</b><span>Primary care copay. You pay it at the visit.</span></div></div>
+
+<a class="link" style="font-size:14px" href="https://www.highmark.com" target="_blank" rel="noopener">See visit costs: My Highmark → Medical coverage ↗</a>
+<div class="pn"><button data-go="1">← 1 · Plan &amp; network</button><button data-go="3">3 · Plan &amp; Rx codes →</button></div></div><div class="fpanel" data-fpanel="3" hidden>
+<h3>Plan &amp; Rx codes</h3><p class="lead2">The BC/BS plan, RxGrp and RxBIN numbers are for the pharmacy. Give them when you fill a prescription so it is billed to your plan.</p>
+<div class="ex"><div class="art"><img src="assets/insurance/story-3.png" alt="Pharmacy needs your Rx numbers to bill your plan."></div>
+<div class="pat"><i>P</i>Pharmacy needs your Rx numbers to bill your plan.</div>
+<div class="pay"><b>Rx</b><span>Give the pharmacist your RxGrp and RxBIN.</span></div></div>
+
+<a class="link" style="font-size:14px" href="https://www.highmark.com" target="_blank" rel="noopener">See visit costs: My Highmark → Medical coverage ↗</a>
+<div class="pn"><button data-go="2">← 2 · Member &amp; group IDs</button><button data-go="4">4 · Copays →</button></div></div><div class="fpanel" data-fpanel="4" hidden>
+<h3>Copays</h3><p class="lead2">A copay is a fixed dollar amount you pay each time you get covered care, no matter how big the bill is. Highmark pays the rest.</p>
+<div class="ex"><div class="art"><img src="assets/insurance/story-4.png" alt="Sprained ankle. ER, then physical therapy."></div>
+<div class="pat"><i>P</i>Sprained ankle. ER, then physical therapy.</div>
+<div class="pay"><b>$125</b><span>ER copay. Physical therapy is $0. Waived if you’re admitted.</span></div></div>
+<div class="cmp"><div class="hd"><b>Same care, three places</b><span>cheapest → priciest</span></div>
+<div class="tiers"><div><small>UHS <span class="tag g" style="margin-left:6px;font-size:12px;padding:2px 8px">Cheapest</span></small><b>$0</b><span>Most visits</span></div>
+<div><small>In network</small><b>$25 / $125</b><span>Doctor / ER · physical therapy $0</span></div>
+<div><small>Out of network</small><b>$250 first</b><span>then you pay 20% · ER $125</span></div></div></div>
+<a class="link" style="font-size:14px" href="https://www.highmark.com" target="_blank" rel="noopener">See visit costs: My Highmark → Medical coverage ↗</a>
+<div class="pn"><button data-go="3">← 3 · Plan &amp; Rx codes</button><button data-go="5">5 · Deductible &amp; limits →</button></div></div><div class="fpanel" data-fpanel="5" hidden>
+<h3>Deductible &amp; limits</h3><p class="lead2">A deductible is what you pay first before Highmark starts sharing the bill. An out-of-pocket limit is the most you pay in a year, then insurance pays 100%.</p>
+<div class="ex"><div class="art"><img src="assets/insurance/story-5.png" alt="Out of network: $250 first, then you pay 20%."></div>
+<div class="pat"><i>P</i>Out of network: $250 first, then you pay 20%.</div>
+<div class="pay"><b>$250</b><span>Out-of-network deductible. In network: no deductible.</span></div></div>
+<div class="ex" style="margin-top:-6px"><div class="art"><img src="assets/insurance/story-6.png" alt="Out-of-pocket limit: patient pays up to $5,000 a year, then insurance pays 100%"></div><div class="pat"><i>P</i>Hit the yearly limit? Insurance pays 100% for covered care.</div></div>
+<a class="link" style="font-size:14px" href="https://www.highmark.com" target="_blank" rel="noopener">See visit costs: My Highmark → Medical coverage ↗</a>
+<div class="pn"><button data-go="4">← 4 · Copays</button><span></span></div></div>
+  </div>
+  <h2 class="h22">2 · Ask the UHS insurance team</h2>
+  <div class="contact4 c4l">
+    <div><small>Call</small><span><a href="tel:4122682157">412-268-2157, option 3</a></span></div>
+    <div><small>Walk in</small><span>Tue 9–11 am · Thu 1:30–4:30 pm</span></div>
+    <div><small>Message</small><span><a class="blue u" href="https://healthservices.andrew.cmu.edu/" target="_blank" rel="noopener">Secure message in HealthConnect ↗</a></span></div>
+    <div><small>Email</small><span><a href="mailto:shinsure@andrew.cmu.edu">shinsure@andrew.cmu.edu</a></span></div>
+  </div>
+</div>
+
+</section>
 </main>
 
-<main id="insurance" hidden>
-<style>
-.ins-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
-.ins-hero h1{font-size:clamp(32px,6vw,48px)}
-.ins-hero p{color:var(--soft);font-size:17px;margin:14px 0 0}
-.mcard{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 14px 22px rgba(80,20,10,.18))}
-.sample{font-size:13px;color:var(--soft);margin-top:10px}
-.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.pick button{font:inherit;font-weight:600;min-height:56px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
-.pick button[aria-pressed=true]{border-color:var(--red);background:var(--pale);color:var(--red)}
-.answer{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.answer h3{font-size:22px;margin-bottom:8px}
-.answer ol{margin:8px 0 0;padding-left:20px}.answer li{margin:4px 0}
-.faq details{border-bottom:1px solid var(--line);padding:14px 0}
-.faq summary{font-weight:600;cursor:pointer;min-height:28px}
-.faq p{color:var(--soft);margin:8px 0 0}
-@media(max-width:600px){.ins-hero{grid-template-columns:1fr}.mcard{grid-row:2;max-width:280px}.pick{grid-template-columns:1fr}}
-</style>
-<section class="band"><div class="wrap ins-hero">
-  <div>
-    <h1>Health insurance, without the guesswork</h1>
-    <p>CMU students need health insurance while enrolled. Start with one question: which plan are you on?</p>
+<div class="stepbar" id="stepbar" hidden><div class="sb-w"><small id="sb-n"></small><b id="sb-t"></b></div><a class="btn dark" id="sb-next" href="#/"></a></div>
+<footer>
+  <a class="lockup" href="#/"><span class="lg"><img src="assets/logo-dark.svg" alt="" class=""></span>UHS</a>
+  <div class="flinks">
+    <nav><a href="#/">Home</a><a href="#/find-care">Find Care</a><a href="#/services">Services</a><a href="#/insurance">Health Insurance</a><a href="#/contact">Contact UHS</a></nav>
+    <nav class="sec"><a href="https://cmu.ca1.qualtrics.com/jfe/form/SV_8cbx3pQJzX6zvcq" target="_blank" rel="noopener">Feedback on a visit</a></nav>
   </div>
-  <svg class="mcard" viewBox="0 0 340 214" role="img" aria-label="A student insurance card">
-    <rect width="340" height="214" rx="20" fill="var(--red)"/>
-    <rect y="150" width="340" height="64" rx="0" fill="#b52a22"/>
-    <rect y="194" width="340" height="20" rx="20" fill="#b52a22"/>
-    <rect x="22" y="24" width="30" height="30" rx="7" fill="#fff"/>
-    <rect x="33" y="29" width="8" height="20" rx="2" fill="var(--red)"/><rect x="27" y="35" width="20" height="8" rx="2" fill="var(--red)"/>
-    <text x="64" y="45" fill="#fff" font-family="Inter,sans-serif" font-weight="600" font-size="16">Student health plan</text>
-    <rect x="22" y="80" width="150" height="10" rx="5" fill="#fff" opacity=".9"/>
-    <rect x="22" y="100" width="100" height="8" rx="4" fill="#fff" opacity=".55"/>
-    <rect x="236" y="74" width="82" height="56" rx="10" fill="#f6c3b8"/>
-    <text x="22" y="186" fill="#fff" font-family="Inter,sans-serif" font-size="13" opacity=".85">Bring this to every visit</text>
-  </svg>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Which plan are you on?</h2>
-  <div class="pick" role="group" aria-label="Your plan">
-    <button type="button" data-p="ship" aria-pressed="false">CMU student plan</button>
-    <button type="button" data-p="own" aria-pressed="false">My own or family plan</button>
-    <button type="button" data-p="unsure" aria-pressed="false">Not sure</button>
-  </div>
-  <div class="answer" id="ans" aria-live="polite"></div>
-  <p class="sample">Sample copy for the prototype — confirm every detail with UHS before launch.</p>
-</div></section>
-
-<section class="band faq" style="padding-top:0"><div class="wrap">
-  <h2>Common questions</h2>
-  <details><summary>Do I have to have insurance?</summary><p>Yes. Students are expected to carry health insurance — either the CMU student plan or another plan that meets the university's requirements, confirmed through a waiver.</p></details>
-  <details><summary>Does a visit to UHS cost anything?</summary><p>Many routine visits have little or no charge, but labs, prescriptions and some services may be billed to your insurance. Ask at check-in if you're unsure.</p></details>
-  <details><summary>I'm an international student. What's different?</summary><p>Your plan may need to meet extra requirements. Check with UHS and the Office of International Education before you waive the student plan.</p></details>
-  <details><summary>I got a bill I don't understand.</summary><p>Don't ignore it. Bring the bill and your insurance card to UHS — staff can explain the charges and what your plan paid.</p></details>
-</div></section>
-</main>
-
-<main id="clinics" hidden>
-<style>
-.sos{background:var(--red);color:#fff}
-.sos .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-.sos b{font-size:18px}.sos p{margin:2px 0 0;opacity:.92}
-.call{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--red);font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
-.cl-head h1{font-size:clamp(30px,6vw,44px)}
-.cl-head p{color:var(--soft);margin:10px 0 0}
-.search{width:100%;margin-top:18px;font:inherit;font-size:16px;min-height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.search:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.chips .net[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.count{color:var(--soft);font-size:14px;margin:16px 0 8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
-.count button{font:inherit;font-size:14px;background:none;border:0;color:var(--red);font-weight:600;cursor:pointer;padding:0}
-.list{display:grid;gap:12px}
-.fac{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.kind{font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap;background:var(--pale);color:var(--red)}
-.kind.er{background:var(--red);color:#fff}
-.fac b{font-size:17px;display:block}
-.fac small{color:var(--soft);font-size:14px}
-.oon{color:#a1561c;font-weight:600}
-.fac a{color:var(--red);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-.cost{font-size:14px;color:var(--soft)}
-.empty{padding:24px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:16px}
-.which{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
-.which div{border-radius:16px;padding:18px;background:var(--card);border:1px solid var(--line)}
-.which h3{font-size:22px;margin-bottom:6px}
-.which ul{margin:0;padding-left:18px;color:var(--soft)}
-@media(max-width:600px){.fac{grid-template-columns:minmax(0,1fr) auto}.fac .kind{grid-column:1/-1;justify-self:start}.which{grid-template-columns:1fr}}
-</style>
-<section class="band sos" id="sos" hidden><div class="wrap">
-  <div><b>Life-threatening?</b><p>Don't search — call 911 now.</p></div>
-  <a class="call" href="tel:911">Call 911</a>
-</div></section>
-
-<section class="band cl-head"><div class="wrap">
-  <h1>Find off-campus care</h1>
-  <p>When UHS is closed or you need something it doesn't offer. Filter by the kind of care you need.</p>
-  <input class="search" id="q" type="search" placeholder="Search by name or neighborhood" aria-label="Search clinics">
-  <div class="chips" id="chips" role="group" aria-label="Filters">
-    <button type="button" class="net" data-net aria-pressed="true">✓ In-network only</button>
-    <button type="button" data-k="uc" aria-pressed="false">Urgent care</button>
-    <button type="button" data-k="er" aria-pressed="false">ER</button>
-    <button type="button" data-k="pc" aria-pressed="false">Primary care</button>
-    <button type="button" data-k="mh" aria-pressed="false">Mental health</button>
-    <button type="button" data-k="rx" aria-pressed="false">Pharmacy</button>
-    <button type="button" data-k="dn" aria-pressed="false">Dental</button>
-    <button type="button" data-k="vi" aria-pressed="false">Vision</button>
-  </div>
-  <div class="count"><span id="count"></span><button type="button" id="clear">Clear filters</button></div>
-  <div class="list" id="facs"></div>
-  <p class="sample">Sample list for the prototype — names, network status, distances and copays must be checked with Highmark and UHS before launch.</p>
-</div></section>
-
-<section class="band" id="which" style="padding-top:0" hidden><div class="wrap">
-  <h2>Urgent care or ER?</h2>
-  <div class="which">
-    <div><h3>Urgent care</h3><ul><li>Fever, flu, sore throat</li><li>Sprains, minor cuts that need stitches</li><li>UTI, rash, mild allergic reaction</li><li>UHS is closed and it can't wait</li></ul></div>
-    <div><h3>ER or 911</h3><ul><li>Chest pain or trouble breathing</li><li>Severe bleeding or head injury</li><li>Sudden weakness, confusion, slurred speech</li><li>Thoughts of harming yourself</li></ul></div>
-  </div>
-</div></section>
-</main>
-
-<style>
-.foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
-.foot p{margin:0}
-.urgent{color:var(--ink);font-weight:600;margin-bottom:6px!important}
-</style>
-<footer class="band foot"><div class="wrap">
-  <p class="urgent">In an emergency, call 911.</p>
-  <p>A design project for 51-711 Studio 1, Carnegie Mellon School of Design · Prototype in progress</p>
-</div></footer>
-
+  <p>Helps you find and understand care. Does not diagnose.</p>
+</footer>
 <script>
-{
-  const plans={
-    ship:{t:"You're on the CMU student plan",s:["Keep your member card (or its app version) on your phone.","Show it at check-in for any UHS visit, lab or prescription.","Going off campus? Ask UHS for a referral first — it can lower what you pay."]},
-    own:{t:"You're using your own or family plan",s:["Make sure your waiver for the student plan is approved each year.","Bring your card — UHS can bill many outside plans.","Check whether your plan has providers near Pittsburgh for care outside UHS."]},
-    unsure:{t:"Let's find out",s:["Look in your student account for a health insurance charge — if it's there, you're likely on the student plan.","If you submitted a waiver, you're on your own plan.","Still unsure? Ask at the UHS front desk — they can look it up in a minute."]}
-  };
-  const ans=document.getElementById('ans'),btns=[...document.querySelectorAll('.pick button')];
-  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const choose=p=>{
-    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
-    const d=plans[p];ans.innerHTML='<h3>'+esc(d.t)+'</h3><ol>'+d.s.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
-    try{localStorage.setItem('uhs-plan',p)}catch(e){}
-  };
-  btns.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.p)));
-  let saved='unsure';try{saved=localStorage.getItem('uhs-plan')||'unsure'}catch(e){}
-  choose(plans[saved]?saved:'unsure');
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  const facs=[
-    {k:'uc',n:'UPMC-GoHealth Urgent Care — Oakland',a:'Oakland',d:0.8,net:1,q:'UPMC GoHealth Urgent Care Oakland Pittsburgh'},
-    {k:'uc',n:'UPMC-GoHealth Urgent Care — Shadyside',a:'Shadyside',d:1.4,net:1,q:'UPMC GoHealth Urgent Care Shadyside Pittsburgh'},
-    {k:'uc',n:'UPMC-GoHealth Urgent Care — Lawrenceville',a:'Lawrenceville',d:2.6,net:1,q:'UPMC GoHealth Urgent Care Lawrenceville Pittsburgh'},
-    {k:'uc',n:'Squirrel Hill Walk-in Clinic',a:'Squirrel Hill',d:1.6,net:0},
-    {k:'er',n:'UPMC Presbyterian — Emergency',a:'Oakland · 200 Lothrop St',d:1.0,net:1,q:'UPMC Presbyterian Emergency Department'},
-    {k:'er',n:'UPMC Shadyside — Emergency',a:'Shadyside',d:1.5,net:1,q:'UPMC Shadyside Emergency Department'},
-    {k:'er',n:'AHN West Penn Hospital — Emergency',a:'Bloomfield',d:1.9,net:1,q:'AHN West Penn Hospital Emergency'},
-    {k:'er',n:'UPMC Mercy — Emergency',a:'Uptown',d:2.4,net:1,q:'UPMC Mercy Emergency Department'},
-    {k:'pc',n:'Oakland Family Medicine',a:'Oakland',d:0.7,net:1},
-    {k:'pc',n:'Shadyside Primary Care',a:'Shadyside',d:1.3,net:1},
-    {k:'pc',n:'Downtown Concierge Medicine',a:'Downtown',d:3.1,net:0},
-    {k:'mh',n:'Oakland Counseling Group',a:'Oakland',d:0.9,net:1},
-    {k:'mh',n:'East End Therapy Collective',a:'East Liberty',d:2.2,net:1},
-    {k:'rx',n:'Forbes Ave Pharmacy',a:'Oakland',d:0.5,net:1},
-    {k:'rx',n:'Walnut Street Pharmacy',a:'Shadyside',d:1.4,net:1},
-    {k:'dn',n:'Craig Street Dental',a:'Oakland',d:0.6,net:1},
-    {k:'dn',n:'Squirrel Hill Smiles',a:'Squirrel Hill',d:1.7,net:0},
-    {k:'vi',n:'Oakland Eye Care',a:'Oakland',d:0.8,net:1}
+  (function () { var mq = window.matchMedia('(max-width: 760px)'); function ph() { var q = document.getElementById('svc-q'); if (q) q.placeholder = mq.matches ? 'Find a service' : 'Find a service, e.g. STI test, IUD, flu shot'; } ph(); mq.addEventListener('change', ph); })();
+  // mobile search placeholder
+  (function () { var mq = window.matchMedia('(max-width: 760px)'); function ph() { var q = document.getElementById('q'); if (q) q.placeholder = mq.matches ? 'Flu shot, STI test, bill…' : 'Or search: flu shot, STI test, referral, bill…'; var f = document.getElementById('fc-q'); if (f) f.placeholder = mq.matches ? 'Service or provider' : 'Service or provider (e.g., physical therapy)'; } ph(); mq.addEventListener('change', ph); })();
+
+  // ---------- routing ----------
+  // flow routes live on the home page: hero + situation tabs + one panel
+  var FLOW = ['sick', 'sick/visit', 'sick/after', 'emergency', 'offcampus', 'offcampus/find',
+    'offcampus/book', 'offcampus/visit', 'offcampus/bills', 'bill', 'stressed'];
+  var NAV = { '': 'home', 'find-care': 'find-care', 'services': 'services', 'insurance': 'insurance', 'contact': 'contact' };
+
+  function parse() {
+    var h = location.hash.replace(/^#\/?/, '');
+    var q = {}, i = h.indexOf('?');
+    if (i > -1) { h.slice(i + 1).split('&').forEach(function (p) { var kv = p.split('='); q[kv[0]] = decodeURIComponent(kv[1] || ''); }); h = h.slice(0, i); }
+    return { path: h.replace(/\/$/, ''), q: q };
+  }
+
+  var last = null, lastTab = null;
+  function route() {
+    var r = parse(), p = r.path;
+    if (p === 'appointments') { location.replace('#/services' + location.hash.replace(/^[^?]*/, '')); return; }
+    var isFlow = p === '' || FLOW.indexOf(p) > -1;
+    var pageId = isFlow ? 'flow' : p.indexOf('find-care') === 0 ? 'find-care' : p;
+    var page = $('[data-page="' + pageId + '"]');
+    if (!page) { location.replace('#/'); return; }
+    $$('[data-page]').forEach(function (el) { el.hidden = el !== page; });
+
+    if (isFlow) {
+      var onHome = p === '';
+      $('[data-flow-tabs]').hidden = onHome;
+      var tab = null;
+      $$('.flowpanel').forEach(function (el) {
+        var on = el.getAttribute('data-panel') === p;
+        el.hidden = !on;
+        if (on) tab = el.getAttribute('data-tab');
+      });
+      $$('[data-flow-tabs] .chip').forEach(function (c) {
+        var href = c.getAttribute('href').replace('#/', '');
+        c.classList.toggle('on', href === tab);
+      });
+      $$('.sec-before,.strip').forEach(function (el) { el.hidden = false; });
+      decorateSteps();
+      buildFold(tab, !onHome && !!tab);
+      stepBar(!onHome ? $('.flowpanel:not([hidden])') : null);
+    } else { buildFold('', false); stepBar(null); }
+    document.body.classList.toggle('has-sub', isFlow ? p !== '' : true);
+    document.body.classList.toggle('on-search', pageId === 'search');
+
+    var navKey = NAV[pageId === 'flow' ? '' : pageId] || 'home';
+    $$('.nav-links a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === navKey); });
+    $$('.mm-links a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === navKey); });
+    menu(false);
+
+    document.title = (isFlow && p ? 'UHS · ' + (document.querySelector('.flowpanel[data-panel="' + p + '"] h2') || { textContent: 'Home' }).textContent + ' · ' : '') + 'University Health Services · CMU';
+
+    if (pageId === 'insurance') selectField(parseInt(r.q.field, 10) || 4, true);
+    if (pageId === 'services' && r.q.svc) openSvc(r.q.svc);
+    if (pageId === 'search') renderSearch(r.q.q || '');
+    if (typeof window.__onRoute === 'function') window.__onRoute(p, r.q);
+
+    // scroll: situation pages auto-scroll to the sticky tabs; everything else to top
+    var key = p + '|' + JSON.stringify(r.q);
+    if (key !== last) {
+      var behavior = 'instant', pn = isFlow && p !== '' ? document.querySelector('.flowpanel[data-panel="' + p + '"]') : null;
+      var tabNow = pn ? pn.getAttribute('data-tab') : '';
+      if (isFlow && p !== '') {
+        var t = $('[data-flow-tabs]'), tt = t.getBoundingClientRect().top;
+        // moving between steps of the same situation: keep the scroll position unless the tabs are scrolled out of view
+        if (tabNow !== lastTab || tt < 0) window.scrollTo({ top: tt + window.pageYOffset, behavior: behavior });
+      } else { window.scrollTo({ top: 0, behavior: behavior }); }
+      last = key; lastTab = tabNow;
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  // "Change insurance ↑" scrolls to the selector instead of navigating
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-scroll-selector]');
+    if (!a) return;
+    e.preventDefault();
+    var sel = $$('.flowpanel:not([hidden]) .selector')[0];
+    if (sel) { sel.scrollIntoView({ behavior: 'smooth', block: 'center' }); var b = sel.querySelector('button:not(.on)'); if (b) b.focus({ preventScroll: true }); }
+  });
+
+  // ---------- mobile collapses (opening hours, What else) ----------
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.rowtoggle'); if (!t) return;
+    var open = t.getAttribute('aria-expanded') !== 'true';
+    t.setAttribute('aria-expanded', open);
+    var box = document.getElementById(t.getAttribute('aria-controls'));
+    if (box) box.classList.toggle('open', open);
+    if (t.classList.contains('sm-row')) t.firstElementChild.textContent = open ? 'Show fewer' : 'Show ' + (box.querySelectorAll('.erow').length - 4) + ' more';
+  });
+
+
+  // ---------- services (data shared with site search) ----------
+  var HC = 'https://healthservices.andrew.cmu.edu/', FEES = 'https://www.cmu.edu/health-services/services-and-fees/index.html';
+  var COST = 'Most UHS fees are covered if you’re on CMU SHIP. Other plans: see Services & fees.';
+  var BOOK = 'Book in HealthConnect, or call <a class="blue u" href="tel:4122682157">412-268-2157</a>, option 2.';
+  var GROUPS = [
+    { id: 'everyday', name: 'Everyday care', col: 1, order: 1 },
+    { id: 'sexual-health', name: 'Sexual health', col: 1, order: 3 },
+    { id: 'prevention', name: 'Prevention & tests', col: 2, order: 2 },
+    { id: 'ongoing', name: 'Ongoing support', col: 2, order: 4 }
   ];
-  const label={uc:'Urgent care',er:'ER',pc:'Primary care',mh:'Mental health',rx:'Pharmacy',dn:'Dental',vi:'Vision'};
-  const cost={uc:'About $25 copay',er:'About $125 copay, waived if admitted'};
-  const list=document.getElementById('facs'),count=document.getElementById('count'),q=document.getElementById('q');
-  const kchips=[...document.querySelectorAll('#chips [data-k]')],net=document.querySelector('#chips [data-net]');
-  const st={k:new Set(),net:true};
-  const render=()=>{
-    kchips.forEach(b=>b.setAttribute('aria-pressed',st.k.has(b.dataset.k)));
-    net.setAttribute('aria-pressed',st.net);
-    const urgent=st.k.has('er')||st.k.has('uc');
-    document.getElementById('sos').hidden=!urgent;
-    document.getElementById('which').hidden=!urgent;
-    const t=q.value.trim().toLowerCase();
-    const rows=facs.filter(f=>(!st.k.size||st.k.has(f.k))&&(!st.net||f.net)&&(!t||(f.n+' '+f.a).toLowerCase().includes(t))).sort((x,y)=>x.d-y.d);
-    const what=st.k.size?[...st.k].map(k=>label[k]).join(' + '):'all types';
-    count.textContent=rows.length+' '+(st.net?'in-network ':'')+'places · '+what+' · closest first';
-    list.innerHTML=rows.length?rows.map(f=>
-      '<div class="fac"><span class="kind '+f.k+'">'+esc(label[f.k])+'</span>'+
-      '<div><b>'+esc(f.n)+'</b><small>'+esc(f.a)+' · '+f.d.toFixed(1)+' mi'+(f.net?'':' · <span class="oon">Out of network</span>')+'</small>'+(cost[f.k]?'<div class="cost">'+esc(cost[f.k])+'</div>':'')+'</div>'+
-      '<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(f.q||f.n+' Pittsburgh')+'">Directions →</a></div>').join('')
-      :'<div class="empty">No places match. Try clearing a filter.</div>';
-  };
-  kchips.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;st.k.has(k)?st.k.delete(k):st.k.add(k);render()}));
-  net.addEventListener('click',()=>{st.net=!st.net;render()});
-  q.addEventListener('input',render);
-  document.getElementById('clear').addEventListener('click',()=>{st.k.clear();st.net=true;q.value='';render()});
-  const preset=h=>{st.k=new Set(h==='urgent-care'?['uc','er']:[]);st.net=true;q.value='';render()};
+  var SERVICES = [
+    { id: 'sick-visit', g: 'everyday', name: 'Sick or injury visit', desc: 'Cold, fever, pain, injuries' },
+    { id: 'nurse-visit', g: 'everyday', name: 'Nurse visit', desc: 'Quick checks and advice' },
+    { id: 'virtual-visit', g: 'everyday', name: 'Virtual visit', desc: 'Some appointments by video' },
+    { id: 'prescriptions', g: 'everyday', name: 'Prescriptions & refills', desc: 'Order refills in HealthConnect' },
+    { id: 'sti-testing', pg: 'sexual', g: 'sexual-health', name: 'STI testing', desc: 'Confidential testing and treatment' },
+    { id: 'birth-control', pg: 'sexual', g: 'sexual-health', name: 'Birth control & IUDs', desc: 'Short and long-acting options' },
+    { id: 'emergency-contraception', pg: 'sexual', g: 'sexual-health', name: 'Emergency contraception', desc: 'Options if you need it now' },
+    { id: 'prep', pg: 'sexual', g: 'sexual-health', name: 'PrEP', desc: 'HIV prevention' },
+    { id: 'gender-affirming', pg: 'gender', g: 'sexual-health', name: 'Gender-affirming care', desc: 'Affirming care and support' },
+    { id: 'flu-shot', what: 'The seasonal flu vaccine, given at UHS.', cost: true, g: 'prevention', name: 'Flu shot', desc: 'Now available', open: true },
+    { id: 'vaccines', g: 'prevention', name: 'Vaccines & immunizations', desc: 'Including what new students need' },
+    { id: 'blood-tests', g: 'prevention', name: 'Blood tests', desc: 'Lab work ordered by your provider' },
+    { id: 'allergy-injections', pg: 'allergy', g: 'prevention', name: 'Allergy injections', desc: 'Get your allergy shots at UHS' },
+    { id: 'nutrition', g: 'ongoing', name: 'Nutrition counseling', desc: 'Meet with a dietitian' },
+    { id: 'stress-check', g: 'ongoing', name: 'Stress & substance use check', desc: 'Health Promotion assessments' },
+    { id: 'sports-medicine', g: 'ongoing', name: 'Sports medicine', desc: 'Sports and activity injuries' },
+    { id: 'recovery', pg: 'recovery', g: 'ongoing', name: 'Recovery & harm reduction', desc: 'recovery@andrew.cmu.edu' }
+  ];
+  var PG = {'sexual': 'https://www.cmu.edu/health-services/services-and-fees/sexual-health.html', 'gender': 'https://www.cmu.edu/health-services/services-and-fees/lgbtqia+.html', 'allergy': 'https://www.cmu.edu/health-services/services-and-fees/allergy-instructions.html', 'recovery': 'https://www.cmu.edu/health-services/health-education-and-resources/recovery.html'};
+  var CHEV = '<svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="#1b2a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L7 7l5.5-5.5"/></svg>';
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function svcHTML(v) {
+    var acts = '<a class="btn dark" href="' + HC + '" target="_blank" rel="noopener">Book in HealthConnect ↗</a>';
+    return '<div class="svc' + (v.open ? ' open' : '') + '" id="svc-' + v.id + '" data-svc="' + v.id + '">' +
+      '<button type="button" class="srow" aria-expanded="' + !!v.open + '"><span class="tx"><b>' + esc(v.name) + '</b><span>' + esc(v.desc) + '</span></span>' + CHEV + '</button>' +
+      '<div class="sdet"' + (v.open ? '' : ' hidden') + '>' + (v.what ? '<dl><dt>What it is</dt><dd>' + v.what + '</dd></dl>' : '') + '<dl><dt>How to get it</dt><dd>' + BOOK + '</dd></dl>' + (v.cost ? '<dl><dt>Cost</dt><dd>' + COST + '</dd></dl>' : '') + '<div class="acts">' + acts + '</div></div></div>';
+  }
+  function renderServices() {
+    var box = $('#sgroups'); if (!box) return;
+    var cols = { 1: '', 2: '' };
+    GROUPS.forEach(function (g) {
+      var list = SERVICES.filter(function (v) { return v.g === g.id; });
+      cols[g.col] += '<div class="sgroup' + (g.id === 'prevention' ? ' open' : '') + (g.order === 4 ? ' last' : '') + '" id="sg-' + g.id + '" data-group="' + g.id + '" style="order:' + g.order + '">' +
+        '<button type="button" class="ghead" aria-expanded="' + (g.id === 'prevention') + '"><span class="tx"><b>' + esc(g.name) + '</b><small>' + list.length + ' services</small></span>' + CHEV + '</button>' +
+        '<div class="slist">' + list.map(svcHTML).join('') + '</div></div>';
+    });
+    box.innerHTML = '<div class="scol">' + cols[1] + '</div><div class="scol">' + cols[2] + '</div>';
+  }
+  function setSvc(el, open) {
+    el.classList.toggle('open', open);
+    el.querySelector('.srow').setAttribute('aria-expanded', open);
+    el.querySelector('.sdet').hidden = !open;
+  }
+  function setGroup(el, open) { el.classList.toggle('open', open); el.querySelector('.ghead').setAttribute('aria-expanded', open); }
+  function isMobile() { return window.matchMedia('(max-width: 760px)').matches; }
+  function openSvc(id) {
+    var el = document.getElementById('svc-' + id) || document.getElementById('sg-' + id); if (!el) return;
+    var grp = el.classList.contains('sgroup') ? el : el.closest('.sgroup');
+    setGroup(grp, true);
+    if (el.classList.contains('svc')) setSvc(el, true);
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -12); }, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('.srow');
+    if (r) { var sv = r.parentElement; setSvc(sv, !sv.classList.contains('open')); return; }
+    var gh = e.target.closest('.ghead');
+    if (gh && isMobile()) { var g = gh.parentElement; setGroup(g, !g.classList.contains('open')); }
+  });
+  $('#svc-search').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = ($('#svc-q').value || '').trim().toLowerCase(), hits = 0;
+    $$('#sgroups .svc').forEach(function (el) {
+      var v = SERVICES.filter(function (x) { return x.id === el.getAttribute('data-svc'); })[0];
+      var ok = !q || (v.name + ' ' + v.desc + ' ' + (v.what || '')).toLowerCase().indexOf(q) > -1;
+      el.hidden = !ok; if (ok) hits++;
+      if (q) setSvc(el, ok);
+      else setSvc(el, !!v.open);
+    });
+    $$('#sgroups .sgroup').forEach(function (g) {
+      var n = g.querySelectorAll('.svc:not([hidden])').length;
+      g.hidden = !n; if (q && n) setGroup(g, true);
+    });
+    $('#svc-none').hidden = hits > 0;
+  });
+  renderServices();
 
-  const views=['home','insurance','clinics'];
-  const route=()=>{
-    const h=location.hash.slice(1),v=h==='urgent-care'?'clinics':views.includes(h)?h:'home';
-    if(v==='clinics')preset(h);
-    views.forEach(id=>document.getElementById(id).hidden=id!==v);
-    document.querySelectorAll('.nav nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    document.title={insurance:'UHS Insurance — Concept',clinics:h==='urgent-care'?'Urgent Care & ER — Concept':'Off-campus Care — Concept'}[v]||'UHS Concept Prototype';
-    if(h)window.scrollTo(0,0);
+
+  // ---------- situation pages: step list order, folded picker, sticky step bar ----------
+  var ARROW_DOWN = '<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg>';
+  function decorateSteps() {
+    $$('.steps').forEach(function (st) {
+      var list = $$('.step', st), cur = -1;
+      list.forEach(function (a, i) { if (a.classList.contains('cur')) cur = i; });
+      list.forEach(function (a, i) {
+        a.classList.toggle('after', i > cur);
+        if (!a.querySelector('.se')) { var se = document.createElement('span'); se.className = 'se'; se.setAttribute('aria-hidden', 'true'); a.appendChild(se); }
+        a.querySelector('.se').textContent = i === cur ? 'Now' : '→';
+      });
+    });
+  }
+  function buildFold(tab, show) {
+    var f = $('#sitfold'); if (!f) return;
+    f.hidden = !show; if (!show) return;
+    var cards = $$('.cards .card'), sel = null, others = [];
+    cards.forEach(function (c) { if (c.getAttribute('href') === '#/' + tab) sel = c; else others.push(c); });
+    if (!sel) { f.hidden = true; return; }
+    var open = f.querySelector('.sf-toggle') && f.querySelector('.sf-toggle').getAttribute('aria-expanded') === 'true';
+    function row(c) { var k = c.cloneNode(true); k.classList.remove('hot'); return k; }
+    f.innerHTML = '<div class="sf-sel"></div><button type="button" class="sf-toggle" aria-expanded="false"><span>Show ' + others.length + ' other situations</span>' + ARROW_DOWN + '</button><div class="sf-list" hidden></div>';
+    var sr = row(sel); sr.removeAttribute('href'); sr.querySelector('.ar') && sr.querySelector('.ar').remove();
+    f.querySelector('.sf-sel').appendChild(sr);
+    f.querySelector('.sf-sel').insertAdjacentHTML('beforeend', '<span class="pill-sel">Selected</span>');
+    others.forEach(function (c) { f.querySelector('.sf-list').appendChild(row(c)); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.sf-toggle'); if (!t) return;
+    var open = t.getAttribute('aria-expanded') !== 'true';
+    t.setAttribute('aria-expanded', open);
+    t.firstElementChild.textContent = open ? 'Hide other situations' : 'Show ' + $$('.sf-list .card').length + ' other situations';
+    $('.sf-list').hidden = !open;
+  });
+  function stepBar(panel) {
+    var bar = $('#stepbar'); if (!bar) return;
+    var steps = panel ? $$('.steps .step', panel) : [];
+    if (!steps.length) { bar.hidden = true; document.body.classList.remove('has-stepbar'); return; }
+    var cur = 0; steps.forEach(function (a, i) { if (a.classList.contains('cur')) cur = i; });
+    function lab(a) { return a.querySelector('.n').nextSibling.textContent.trim(); }
+    $('#sb-n').textContent = 'Step ' + (cur + 1) + ' of ' + steps.length;
+    $('#sb-t').textContent = lab(steps[cur]);
+    var nx = $('#sb-next');
+    if (steps[cur + 1]) { nx.setAttribute('href', steps[cur + 1].getAttribute('href')); nx.textContent = 'Next: ' + lab(steps[cur + 1]) + ' →'; }
+    else { nx.setAttribute('href', '#/'); nx.textContent = 'Done ✓'; }
+    bar.hidden = false; document.body.classList.add('has-stepbar');
+  }
+
+
+  // ---------- site search ----------
+  var HOME_Q = [
+    { kind: 'Your situation', title: 'I feel sick or hurt', desc: 'Cold, fever, pain or an injury', href: '#/sick', kw: 'sick hurt cold fever pain injury injured ill illness cough sore throat' },
+    { kind: 'Your situation', title: 'Emergency or urgent', desc: 'Someone is badly hurt, or it can’t wait', href: '#/emergency', kw: 'emergency urgent 911 ambulance police badly hurt bleeding breathe' },
+    { kind: 'Your situation', title: 'See a doctor off campus', desc: 'With a UHS referral or on your own', href: '#/offcampus', kw: 'referral refer off campus outside doctor specialist in-network provider' },
+    { kind: 'Your situation', title: 'A bill or insurance question', desc: 'EOBs, bills, what your plan covers', href: '#/bill', kw: 'bill billing eob payment pay owe charge statement coverage' },
+    { kind: 'Your situation', title: 'Stressed, anxious, or not okay', desc: 'Counseling through CaPS', href: '#/stressed', kw: 'stress stressed anxious anxiety counseling therapy caps mental health depressed sad crisis 988' },
+    { kind: 'Health Insurance', title: 'Understand your health insurance', desc: 'Your card, copays, deductibles and limits', href: '#/insurance', kw: 'insurance card copay deductible highmark ship plan network eob limit out-of-pocket' },
+    { kind: 'Contact UHS', title: 'Call UHS: 412-268-2157', desc: 'Press 2 for appointments, 3 for insurance', href: '#/contact', kw: 'contact phone call number email address hours open nurse' }
+  ];
+  var FC_Q = [
+    { t: 'er', title: 'Emergency rooms near campus', desc: 'Closest first', kw: 'er emergency room hospital trauma' },
+    { t: 'urgent', title: 'Urgent care near campus', desc: 'UPMC Urgent Care, MedExpress', kw: 'urgent care walk-in walk in minor injury' },
+    { t: 'pharmacy', title: 'Flu shots near campus', desc: 'CVS MinuteClinic, Giant Eagle, in-network for CMU SHIP', kw: 'flu shot vaccine vaccines pharmacy minuteclinic giant eagle cvs meningitis mmr varicella', sub: 'Pharmacy' },
+    { t: 'primary', title: 'Primary care near campus', desc: 'Ongoing primary care off campus', kw: 'primary care family doctor checkup' },
+    { t: 'derm', title: 'Dermatology near campus', desc: 'Skin conditions and screenings', kw: 'dermatology skin rash acne mole' },
+    { t: 'pt', title: 'Physical therapy near campus', desc: 'Clinics off campus, by type', kw: 'physical therapy pt rehab therapy injury surgery' },
+    { t: 'obgyn', title: 'OB/GYN near campus', desc: 'Women’s health', kw: 'ob gyn obgyn womens women health pregnancy pap' },
+    { t: 'lab', title: 'Lab & imaging near campus', desc: 'Blood tests, X-ray, scans', kw: 'lab imaging xray x-ray scan mri blood test' }
+  ];
+  function words(q) { return q.toLowerCase().replace(/[^a-z0-9+\- ]+/g, ' ').split(/\s+/).filter(Boolean); }
+  function hay(txt) { return ' ' + txt.toLowerCase().replace(/[^a-z0-9+\- ]+/g, ' ') + ' '; }
+  function hit(h, w) { return h.indexOf(' ' + w) > -1 || (w.length > 3 && h.indexOf(w) > -1); }
+  function buildIndex() {
+    var out = [];
+    SERVICES.forEach(function (v) {
+      var flu = v.id === 'flu-shot';
+      out.push({ kind: 'Services', title: flu ? 'Flu shot at UHS' : v.name, desc: flu ? 'Now available. Book a flu shot visit online, or call and press 2. Most UHS fees are covered on CMU SHIP.' : v.desc, rowdesc: v.desc, href: '#/services?svc=' + v.id, kw: v.name + ' ' + v.desc + ' ' + (v.what || '') + (v.id === 'vaccines' ? ' flu shot immunization shots' : ''), svc: true, weight: 12 });
+    });
+    FC_Q.forEach(function (f) { out.push({ kind: 'Find Care' + (f.sub ? ' · ' + f.sub : ''), title: f.title, desc: f.desc, href: '#/find-care' + (f.t === 'er' ? '/er' : '?type=' + f.t), kw: f.kw, weight: 2 }); });
+    HOME_Q.forEach(function (h) { h.weight = 1; out.push(h); });
+    return out;
+  }
+  function runSearch(q) {
+    var ws = words(q), idx = buildIndex();
+    function score(e, all) {
+      var h = hay(e.title + ' ' + e.kw), n = 0, m = 0;
+      ws.forEach(function (w) { if (hit(h, w)) { m++; n += hit(hay(e.title), w) ? 3 : 1; } });
+      if (all ? m < ws.length : m === 0) return 0;
+      return n * 10 + (e.weight || 0);
+    }
+    var res = idx.map(function (e) { return { e: e, s: score(e, true) }; }).filter(function (r) { return r.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+    var near = idx.map(function (e) { return { e: e, s: score(e, false) }; }).filter(function (r) { return r.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+    return { res: res.map(function (r) { return r.e; }), near: near.map(function (r) { return r.e; }) };
+  }
+  function rowHTML(e) {
+    var ext = /^https?:/.test(e.href);
+    return '<a class="sr-row' + (e === NURSE ? ' nurse' : '') + '" href="' + e.href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><span class="tx"><small>' + esc(e.kind) + '</small><b>' + esc(e.title) + '</b><span>' + esc(e.rowdesc || e.desc) + '</span></span><i aria-hidden="true">' + (ext ? '↗' : '→') + '</i></a>';
+  }
+  var NURSE = { kind: 'Not finding it?', title: 'Ask a nurse', desc: 'Call 412-268-2157, option 2', href: 'tel:4122682157' };
+  function renderSearch(q) {
+    var f = $('#sr-q'); if (!f) return;
+    f.value = q; $('#sr-x').hidden = !q;
+    var cnt = $('#sr-count'), body = $('#sr-body');
+    if (!q.trim()) { cnt.textContent = ''; body.innerHTML = '<div class="sr-more"><h3>Popular</h3><div class="sr-list">' + [SERVICES[9], SERVICES[4], SERVICES[0]].map(function (v) { return rowHTML({ kind: 'Services', title: v.name, desc: v.desc, href: '#/services?svc=' + v.id }); }).join('') + rowHTML(NURSE) + '</div></div>'; return; }
+    var r = runSearch(q), res = r.res;
+    if (!res.length) {
+      cnt.textContent = '';
+      var alt = r.near.filter(function (e) { return !e.svc; }).slice(0, 2);
+      var more = [{ kind: 'Your situation', title: 'See a doctor off campus', desc: 'With a UHS referral or on your own', href: '#/offcampus' }];
+      alt = alt.concat(more.filter(function (m) { return !alt.some(function (a) { return a.title === m.title; }); })).slice(0, 2).concat([NURSE]);
+      body.innerHTML = '<div class="sr-empty"><h2>No results for “' + esc(q) + '”</h2><p>UHS may not offer this. Try a different word, or start from what’s going on.</p><h3>Try instead</h3><div class="sr-list">' + alt.map(rowHTML).join('') + '</div></div>';
+      return;
+    }
+    cnt.textContent = res.length + ' result' + (res.length === 1 ? '' : 's') + ' for “' + q + '”';
+    var b = res[0], rest = res.slice(1, 8);
+    var acts = b.svc && b.title === 'Flu shot at UHS' ? '<a class="btn dark" href="' + HC + '" target="_blank" rel="noopener">Book in HealthConnect ↗</a><a class="btn line" href="tel:4122682157">Call 412-268-2157 · press 2</a>'
+      : '<a class="btn dark" href="' + b.href + '">' + (b.svc ? 'See how to get it →' : 'Open →') + '</a>';
+    body.innerHTML = '<div class="sr-best"><span class="sr-tag">Best match · ' + esc(b.kind) + '</span><h2>' + esc(b.title) + '</h2><p>' + esc(b.desc) + '</p><div class="acts">' + acts + '</div></div>' +
+      '<div class="sr-more"><h3>More results</h3><div class="sr-list sr-res">' + rest.map(rowHTML).join('') + rowHTML(NURSE) + '</div><div class="sr-list sr-ask">' + rowHTML(NURSE) + '</div></div>';
+  }
+  $('#sr-form').addEventListener('submit', function (e) { e.preventDefault(); var v = $('#sr-q').value.trim(); location.hash = '#/search' + (v ? '?q=' + encodeURIComponent(v) : ''); });
+  $('#sr-x').addEventListener('click', function () { $('#sr-q').value = ''; $('#sr-q').focus(); $('#sr-x').hidden = true; });
+  $('#sr-q').addEventListener('input', function () { $('#sr-x').hidden = !this.value; });
+
+  // ---------- nav ----------
+  function menu(open) { if (open) window.scrollTo(0, 0); $('#mmenu').hidden = !open; $('.menu-btn').setAttribute('aria-expanded', open); document.body.classList.toggle('noscroll', open); }
+  $('.menu-btn').addEventListener('click', function () { menu(true); });
+  $('.mm-x').addEventListener('click', function () { menu(false); });
+  $('#mmenu').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu(false); sheet(false); } });
+  $('#m-search').addEventListener('submit', function (e) { e.preventDefault(); $('#q').value = $('#mq').value; menu(false); $('#site-search').dispatchEvent(new Event('submit', { cancelable: true })); });
+
+  // ---------- search ----------
+  $('#site-search').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = ($('#q').value || '').trim();
+    location.hash = '#/search' + (q ? '?q=' + encodeURIComponent(q) : '');
+  });
+
+  // ---------- hours / open now (Pittsburgh time) ----------
+  var HOURS = { 0: null, 1: [8.5, 19], 2: [8.5, 19], 3: [8.5, 19], 4: [10, 19], 5: [8.5, 19], 6: [10, 14] };
+  function fmt(h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60), ap = hh >= 12 ? 'pm' : 'am'; hh = hh % 12 || 12; return hh + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + ap; }
+  function nowInPgh() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      return { dow: days.indexOf(o.weekday), name: o.weekday, h: (parseInt(o.hour, 10) % 24) + parseInt(o.minute, 10) / 60 };
+    } catch (e) { var d = new Date(); return { dow: d.getDay(), name: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()], h: d.getHours() + d.getMinutes() / 60 }; }
+  }
+  function hours() {
+    var n = nowInPgh(), box = $('#now-box'); if (!box) return;
+    $('#now-when').textContent = n.name + ', ' + fmt(n.h);
+    var rng = HOURS[n.dow], open = rng && n.h >= rng[0] && n.h < rng[1];
+    box.classList.toggle('closed', !open);
+    $('#now-state').textContent = open ? 'Open' : 'Closed';
+    if (open) {
+      var mins = Math.round((rng[1] - n.h) * 60), hh = Math.floor(mins / 60), mm = mins % 60;
+      $('#now-detail').textContent = 'Closes at ' + fmt(rng[1]) + ' · ' + (hh ? hh + ' hr ' : '') + mm + ' min left';
+    } else {
+      var d = n.dow, add = 0, nx;
+      do { add++; d = (d + 1) % 7; nx = HOURS[d]; } while (!nx && add < 7);
+      if (rng && n.h < rng[0]) $('#now-detail').textContent = 'Opens today at ' + fmt(rng[0]);
+      else $('#now-detail').textContent = 'Opens ' + (add === 1 ? 'tomorrow' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d]) + ' at ' + fmt(nx[0]);
+    }
+    var mm = $('#mm-now'); if (mm) { mm.classList.toggle('closed', !open); $('#mm-state').textContent = open ? 'Open now' : 'Closed'; $('#mm-detail').textContent = open ? '· closes ' + fmt(rng[1]) : '· ' + $('#now-detail').textContent.toLowerCase(); }
+    $$('#hrs > div').forEach(function (r) { r.classList.toggle('today', r.getAttribute('data-days').split(',').indexOf(String(n.dow)) > -1); });
+  }
+  hours(); setInterval(hours, 30000);
+
+  // ---------- plan selector (kept in sync everywhere, not saved) ----------
+  var plan = 'ship';
+  function setPlan(p, fromUser) {
+    plan = p;
+    $$('[data-seg="plan"] button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-plan') === p); });
+    $$('.plan-other').forEach(function (el) { el.hidden = p !== 'other'; });
+    if (typeof renderFC === 'function') renderFC();
+    if (fromUser) {
+      var r = parse();
+      if (r.path.indexOf('find-care') === 0) location.hash = p === 'other' ? '#/find-care/other' : '#/find-care';
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-seg="plan"] button');
+    if (b) setPlan(b.getAttribute('data-plan'), true);
+  });
+
+  // ---------- insurance card explorer ----------
+  var TITLES = { 1: 'Plan & network', 2: 'Member & group IDs', 3: 'Plan & Rx codes', 4: 'Copays', 5: 'Deductible & limits' };
+  function selectField(n, fromRoute) {
+    if (!$('#holder')) return;
+    n = Math.min(5, Math.max(1, n));
+    $$('.zone').forEach(function (z) { z.classList.toggle('sel', +z.getAttribute('data-field') === n); });
+    $$('.hot').forEach(function (z) { z.classList.toggle('sel', +z.getAttribute('data-field') === n); });
+    $$('#flist button').forEach(function (z) { var on = +z.getAttribute('data-field') === n; z.classList.toggle('on', on); var se = z.querySelector('.se'); if (se) se.textContent = on ? 'Now' : '→'; });
+    $$('.fpanel').forEach(function (z) { z.hidden = +z.getAttribute('data-fpanel') !== n; });
+    $('#xp-text').textContent = TITLES[n];
+    var xm = $('#xp-menu');
+    xm.innerHTML = [1, 2, 3, 4, 5].map(function (k) { return '<button type="button" role="option" data-field="' + k + '" class="' + (k === n ? 'on' : '') + '"><i>' + k + '</i>' + TITLES[k] + '</button>'; }).join('');
+    xm.hidden = true; $('#xp-link').setAttribute('aria-expanded', 'false');
+    if (!fromRoute) history.replaceState(null, '', '#/insurance?field=' + n);
+  }
+  document.addEventListener('click', function (e) {
+    var xp = e.target.closest('#xp-link');
+    if (xp) { var m = $('#xp-menu'); m.hidden = !m.hidden; xp.setAttribute('aria-expanded', !m.hidden); return; }
+    if (!e.target.closest('#xp-menu')) { var m2 = $('#xp-menu'); if (m2 && !m2.hidden) { m2.hidden = true; $('#xp-link').setAttribute('aria-expanded', 'false'); } }
+    var f = e.target.closest('.zone,.hot,#flist button,#xp-menu button');
+    if (f) { e.preventDefault(); selectField(+f.getAttribute('data-field')); return; }
+    var g = e.target.closest('.pn [data-go]');
+    if (g) selectField(+g.getAttribute('data-go'));
+    var fc = e.target.closest('#face button');
+    if (fc) {
+      var back = fc.getAttribute('data-face') === 'back';
+      $$('#face button').forEach(function (b) { b.classList.toggle('on', b === fc); });
+      $('#front').hidden = back; $('#back').hidden = !back;
+      $$('.zone,.hot').forEach(function (z) { z.hidden = back; });
+    }
+  });
+  function fitCard() {
+    var h = $('#holder'); if (!h) return;
+    var side = h.parentElement, w = side.clientWidth;
+    if (!w) return;
+    var mob = isMobile(), s = Math.min(1, w / (mob ? 565 : 612));
+    h.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+    h.style.setProperty('--hs', s < 1 ? (20 / 24 / s).toFixed(3) : 1);
+    h.style.marginTop = mob ? (-86 * s) + 'px' : '';
+    h.style.marginLeft = mob ? (-23 * s) + 'px' : '';
+    h.style.marginBottom = s < 1 ? ((mob ? 422 : 446) * s - 446) + 'px' : '';
+  }
+  window.addEventListener('resize', fitCard);
+  // ---------- find care ----------
+  var fcType = 'all', fcText = '';
+  var LABEL = { urgent: 'urgent care places', primary: 'primary care places', derm: 'dermatology places', pt: 'physical therapy places', pharmacy: 'pharmacies', obgyn: 'OB/GYN places', lab: 'lab & imaging places' };
+  function renderFC() {
+    var er = fcType === 'er';
+    $$('#fc-chips .chip[data-type]').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-type') === fcType); });
+    $$('#rows .place').forEach(function (r) {
+      var isEr = r.classList.contains('er'), types = r.getAttribute('data-types');
+      var ok = er ? isEr : (!isEr && (fcType === 'all' || types === fcType));
+      if (ok && fcText) ok = r.textContent.toLowerCase().indexOf(fcText) > -1;
+      r.hidden = !ok;
+    });
+    var n = $$('#rows .place:not([hidden])').length;
+    $('#strip911').hidden = !er;
+    $('#map-all').hidden = er; $('#map-er').hidden = !er;
+    $('#crumb-er').hidden = !er;
+    $('#fc-help').hidden = er; $('#fc-help-er').hidden = !er;
+    $('#er-more').hidden = !er;
+    $('#r-note').hidden = er || plan === 'other';
+    $('#r-other-note').hidden = er || plan !== 'other';
+    $('#r-er-note').hidden = !er;
+    $('#rcount').textContent = er ? n + ' emergency rooms within 5 miles' : (n ? n + ' ' + (fcType === 'all' ? 'places near campus' : LABEL[fcType] + ' near campus') : 'No places match. Try another type or search.');
+    $('#rsrc').textContent = er ? 'Closest first' : 'From UHS Local Resources';
+    $$('#rows .innet').forEach(function (b) { b.hidden = plan === 'other'; var sep = b.previousElementSibling; if (sep) sep.hidden = plan === 'other'; });
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('#fc-chips .chip');
+    if (!c) return;
+    if (c.hasAttribute('data-more')) {
+      var open = c.getAttribute('aria-expanded') !== 'true';
+      c.setAttribute('aria-expanded', open); c.textContent = open ? 'Fewer filters ▴' : 'More filters ▾';
+      $$('#fc-chips .chip[data-dental]').forEach(function (x) { x.hidden = !open; });
+      return;
+    }
+    fcType = c.getAttribute('data-type');
+    var want = fcType === 'er' ? '#/find-care/er' : (plan === 'other' ? '#/find-care/other' : '#/find-care');
+    if (location.hash !== want) history.replaceState(null, '', want);
+    renderFC();
+  });
+  $('#fc-search').addEventListener('submit', function (e) {
+    e.preventDefault();
+    fcText = ($('#fc-q').value || '').trim().toLowerCase();
+    if (/emerg|\ber\b/.test(fcText)) { fcType = 'er'; fcText = ''; history.replaceState(null, '', '#/find-care/er'); }
+    renderFC();
+  });
+  var TYPES = [['all', 'All types'], ['er', 'Emergency room (ER)'], ['urgent', 'Urgent care'], ['primary', 'Primary care'], ['obgyn', 'OB/GYN (women’s health)'], ['derm', 'Dermatology'], ['pt', 'Physical therapy'], ['lab', 'Lab & imaging'], ['pharmacy', 'Pharmacy']];
+  var pending = 'all', view = 'list', cardIdx = 0;
+  function sheet(open) {
+    var sh = $('#sheet'); if (!sh) return;
+    if (open) {
+      pending = fcType;
+      $('#sheet-list').innerHTML = TYPES.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === pending ? 'on' : '') + '"><span class="rd"></span>' + t[1] + '</button>'; }).join('');
+      updGo();
+    }
+    sh.hidden = !open; document.body.classList.toggle('noscroll', open);
+  }
+  function countFor(t) { var n = 0; $$('#rows .place').forEach(function (r) { var isEr = r.classList.contains('er'); if (t === 'er' ? isEr : (!isEr && (t === 'all' || r.getAttribute('data-types') === t))) n++; }); return n; }
+  function updGo() { var n = countFor(pending); $('#sheet-go').textContent = 'Show ' + n + (pending === 'er' ? ' emergency rooms' : ' places'); }
+  function applyType(t) {
+    fcType = t;
+    var want = t === 'er' ? '#/find-care/er' : (plan === 'other' ? '#/find-care/other' : '#/find-care');
+    if (location.hash !== want) history.replaceState(null, '', want);
+    renderFC();
+  }
+  function visibleRows() { return $$('#rows .place:not([hidden])'); }
+  function showCard(i) {
+    var rows = visibleRows(); if (!rows.length) { $('#mcard').hidden = true; return; }
+    cardIdx = (i + rows.length) % rows.length; var r = rows[cardIdx];
+    $('#mc-name').textContent = r.querySelector('h4').textContent;
+    $('#mc-meta').innerHTML = r.querySelector('.meta').innerHTML;
+    $('#mc-desc').textContent = r.querySelector('p').textContent;
+    var links = r.querySelectorAll('.acts a');
+    $('#mc-site').href = links[0].href; $('#mc-site').textContent = links[0].textContent;
+    $('#mc-dir').href = links[1].href; $('#mc-dir').textContent = links[1].textContent;
+    $('#mc-count').textContent = (cardIdx + 1) + ' of ' + rows.length + (fcType === 'er' ? ' · closest first' : ' · swipe for more');
+    $('#mcard').hidden = false;
+    $('.mc-t .pin').textContent = cardIdx + 1;
+    $$('.fmap:not([hidden]) .mp').forEach(function (m, k) { m.classList.toggle('sel', k === cardIdx); m.style.display = k < rows.length ? '' : 'none'; });
+  }
+  function setView(v) {
+    view = v; var pg = $('[data-page="find-care"]');
+    pg.classList.toggle('fc-map-mode', v === 'map'); pg.classList.toggle('fc-list-mode', v !== 'map');
+    $$('.mfc-seg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === v); });
+    renderFC();
+    if (v === 'map') showCard(0); else $('#mcard').hidden = true;
+  }
+  // recenter-on-campus button on the maps
+  $$('.fmap').forEach(function (m) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cmu-btn'; b.setAttribute('aria-label', 'Center map on CMU campus');
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1b2a49" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2" fill="#1b2a49"/></svg><span>CMU campus</span>';
+    b.addEventListener('click', function () { var y = m.querySelector('.you'); if (y) { y.classList.remove('pulse'); void y.offsetWidth; y.classList.add('pulse'); } m.scrollTop = 0; m.scrollLeft = 0; showCard(0); });
+    m.appendChild(b);
+  });
+  document.addEventListener('click', function (e) {
+    var pin = e.target.closest('.fmap .mp');
+    if (pin) {
+      var k = $$('.fmap:not([hidden]) .mp').indexOf(pin);
+      if (isMobile()) showCard(k);
+      else { var rr = visibleRows()[k]; if (rr) { rr.scrollIntoView({ block: 'center', behavior: 'smooth' }); rr.classList.add('flash'); setTimeout(function () { rr.classList.remove('flash'); }, 1600); } }
+      return;
+    }
+    if (e.target.closest('#m-typebtn')) return sheet(true);
+    if (e.target.closest('#sheet-x') || e.target === $('#sheet')) return sheet(false);
+    var t = e.target.closest('#sheet-list button');
+    if (t) { pending = t.getAttribute('data-t'); $$('#sheet-list button').forEach(function (b) { b.classList.toggle('on', b === t); }); return updGo(); }
+    if (e.target.closest('#sheet-go')) { applyType(pending); sheet(false); if (view === 'map') showCard(0); return; }
+    var v = e.target.closest('.mfc-seg button'); if (v) return setView(v.getAttribute('data-view'));
+    if (e.target.closest('#mc-next')) return showCard(cardIdx + 1);
+    if (e.target.closest('#mc-prev')) return showCard(cardIdx - 1);
+  });
+  (function () { var x0 = null, c = $('#mcard'); c.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    c.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) showCard(cardIdx + (dx < 0 ? 1 : -1)); }); })();
+  var _renderFC = renderFC;
+  renderFC = function () { _renderFC(); var l = TYPES.filter(function (t) { return t[0] === fcType; })[0]; if ($('#m-typelabel')) { $('#m-typelabel').textContent = l ? (fcType === 'er' && view === 'map' ? 'ER' : l[1]) : 'All types'; $('.mfc .cnt').textContent = TYPES.length + ' types'; } if (view === 'map' && !$('#mcard').hidden) showCard(0); };
+  window.__onRoute = function (p, q) {
+    if (p === 'insurance') setTimeout(fitCard, 0);
+    if (p.indexOf('find-care') !== 0 && $('#mcard')) $('#mcard').hidden = true;
+    if (p.indexOf('find-care') === 0) {
+      if (p === 'find-care/other') setPlan('other');
+      fcType = (p === 'find-care/er' || q.filter === 'er') ? 'er' : (q.type && TYPES.some(function (t) { return t[0] === q.type; }) ? q.type : (fcType === 'er' ? 'all' : fcType));
+      renderFC();
+    }
   };
-  addEventListener('hashchange',route);route();
-}
+
+  route();
+})();
+
 </script>
 </body>
 </html>
